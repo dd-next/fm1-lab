@@ -6,6 +6,6 @@
   "description": "An interactive field guide to the M-VAVE FM-1",
   "scripts": {
     "dev": "node scripts/serve.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs && node scripts/check-catalogue.mjs"
   }
 }

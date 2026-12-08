@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./assets/signal-atlas.css?v=3">
   <link rel="stylesheet" href="./assets/operator-explorer.css?v=2">
   <link rel="stylesheet" href="./assets/build-map.css?v=3">
+  <link rel="stylesheet" href="./assets/catalog-entry.css?v=1">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -26,17 +27,22 @@
     <a href="#firmware"><span>05</span> Choose your firmware <i></i></a>
     <a href="#workbench"><span>06</span> Your first experiment <i></i></a>
     <a href="#reference"><span>07</span> Keep exploring <i></i></a>
+    <a class="catalog-nav" href="./firmware.html"><span>↗</span> Firmware atlas <b>68</b></a>
   </nav>
   <div class="sidebar-bottom"><div class="progress-label"><span>YOUR FIELD NOTES</span><span id="progress-count">0 / 6</span></div><div class="progress-track"><div id="progress-bar"></div></div><p>Learn now. Plug in later.</p><a href="https://github.com/dd-next/fm1-lab" target="_blank" rel="noreferrer">View project on GitHub <span>↗</span></a></div>
 </aside>
 <header class="mobile-header"><a class="brand" href="#overview">∿ FM—1 LAB</a><button id="mobile-menu" aria-label="Open chapter menu" aria-expanded="false">Chapters ☰</button></header>
 <main id="main">
-  <div class="topbar"><span>A SMALL SYNTH. AN ENTIRE SYSTEM.</span><span><i class="status-dot"></i> Research snapshot · 18 Nov 2026</span></div>
+  <div class="topbar"><span>A SMALL SYNTH. AN ENTIRE SYSTEM.</span><span><i class="status-dot"></i> Firmware checked · 8 Dec 2026</span></div>
   <section id="overview" class="hero chapter visual-overview">
     <div class="hero-intro"><div><div class="eyebrow"><span class="section-no">00</span> YOUR INSTRUMENT, IN MOTION</div><h1>Follow the <em>signal.</em></h1></div><p>A hands-on field guide to the FM-1.<br>Pick an action. See what happens inside.</p></div>
     <div id="signal-atlas"><p>Follow a key press, MIDI message, encoder edit or preset load through the instrument. Continue to <a href="#signal">the signal-flow chapter</a> for the full explanation.</p></div>
   </section>
   <div class="orientation"><span class="orientation-icon">↳</span><p><strong>You know how to write code. Let’s connect it to a loudspeaker.</strong><br>Start with the physical system, then follow a note, play with FM, and open the source. Each chapter ends with a small thing to try.</p><a href="#workbench">Jump to the developer path →</a></div>
+  <section class="catalog-launch" aria-labelledby="catalog-launch-title">
+    <div class="catalog-launch-mark" aria-hidden="true">{ ∿ }</div>
+    <div><p class="eyebrow">THE FIRMWARE ATLAS · DECEMBER UPDATE</p><h2 id="catalog-launch-title">One box. 68 ways to play.</h2><p>Find your next instrument. Compare sound engines, explore recent releases, and follow the original authors to their code, demos and installers.</p><div class="catalog-launch-links"><a class="button primary" href="./firmware.html">Explore 68 firmwares ↗</a><a href="./firmware.html#updates">117 recent updates →</a><a href="./firmware.html#guide">Switching guide →</a></div></div>
+  </section>
   <section id="hardware" class="chapter">
     <div class="section-heading"><div><div class="eyebrow"><span class="section-no">01</span> HARDWARE</div><h2>A computer that<br>happens to make music.</h2></div><p>The buttons do not generate the sound. They change state. The processor turns that state into a stream of numbers; the audio hardware turns those numbers into voltage.</p></div>
     <div class="evidence-key"><span><i class="dot green"></i> Visible in official code</span><span><i class="dot orange"></i> Community evidence</span><span><i class="dot gray"></i> Not established</span></div>
@@ -71,6 +77,7 @@
   </section>
   <section id="firmware" class="chapter">
     <div class="section-heading"><div><div class="eyebrow"><span class="section-no">05</span> THE FIRMWARE LANDSCAPE</div><h2>Same instrument.<br>Different possibilities.</h2></div><p>Firmware can replace the synthesis engine, the interface, the sequencer and the storage format. Choose a workflow, then check the exact release and your hardware revision.</p></div>
+    <p class="catalog-chapter-link"><a href="./firmware.html">Open the full atlas: 68 projects, comparison, updates & tools ↗</a><br><span>Seven starting points below; firmware facts refreshed 8 December 2026.</span></p>
     <div class="version-note"><span>READ THIS FIRST</span><p><strong>Stock V16 and FM1 Open V14 are different projects.</strong> Their version numbers are not one shared release sequence. Product-page specifications may describe earlier stock firmware. A firmware’s advertised engine count also does not tell you its usable simultaneous polyphony.</p></div>
     <div id="firmware-explorer"><p>See the <a href="https://github.com/aroum/fm1-custom-fw">community resource directory</a> for a wider landscape. The comparison here is a dated selection, not a live compatibility guarantee.</p></div>
     <div class="switching-note"><h3>Compatibility has three separate layers.</h3><div class="three-columns"><p><b>01 / Hardware</b><br>Confirm the exact board and flash chip support. Some newer FM-1 units use UC25HQ80 flash; older firmware or update routines may not recognize it.</p><p><b>02 / Installation route</b><br>Read the destination release’s supported migration and recovery procedure. Returning through stock may be prescribed, but there is no universal safe route for every pair of versions.</p><p><b>03 / Your saved work</b><br>Project formats and sample storage layouts differ. A firmware backup, a project export, a DX7 bank and a sample backup are different things. Export each kind you want to keep.</p></div></div>
@@ -98,6 +105,6 @@ git checkout 4c7496daac04a95ff10d1afdcc8f9ead2dbabc41
 </main>
 <dialog id="search-dialog"><form method="dialog"><div class="search-dialog-top"><label for="guide-search">Find something in the guide</label><button aria-label="Close search">×</button></div><input id="guide-search" type="search" placeholder="Try: DMA, firmware, envelopes…" autocomplete="off"><div id="search-results" aria-live="polite"></div><p class="fine-print">Search runs locally. Press Esc to close.</p></form></dialog>
 <noscript><div class="no-js">JavaScript is needed for the interactive diagrams, sound lab and firmware comparison. The explanations and source links remain readable.</div></noscript>
-<script type="module" src="./assets/app.js?v=4"></script>
+<script type="module" src="./assets/app.js?v=5"></script>
 </body>
 </html>

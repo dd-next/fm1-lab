@@ -1,7 +1,7 @@
 import { mountHardware, hardwareNodes } from './hardware.js?v=2';
 import { mountSoundLab } from './sound-lab.js?v=2';
 import { mountCodeExplorer, codeTopics } from './code-explorer.js?v=2';
-import { mountFirmwares, firmwareCatalog } from './firmwares.js?v=2';
+import { mountFirmwares, firmwareCatalog } from './firmwares.js?v=3';
 import { mountSignalAtlas, atlasScenarios } from './signal-atlas.js?v=3';
 import { mountOperatorExplorer } from './operator-explorer.js?v=2';
 import { mountBuildMap } from './build-map.js?v=2';
@@ -117,7 +117,7 @@ const extraIndex = [
   ['overview', 'Signal explorer · key press · USB MIDI · encoder · preset · SRAM · flash · DMA · display', atlasScenarios.map(scenario => `${scenario.name} ${scenario.intro}`).join(' ')],
   ['hardware', 'DMA · ADC · SPI · AC791N · flash · screen · SRAM · battery · UC25HQ80', 'Inspect the functional map and select a component to read its code and evidence.'],
   ['code', 'Boot · startup · MIDI · interrupt · engine · build · DX7 · operator · sequencer · envelope · screen.c', 'Six source-reading routes explain board startup, messages, the audio deadline, state, build boundaries and FM DSP.'],
-  ['firmware', 'Stock V16 · FM1 Open V14 · Felucca · SLOOP · Clipper · Melodee · Dinghy · firmware · GPL · MIT', 'Filter seven projects by your goal, then select one for architecture, compatibility and source references.'],
+  ['firmware', 'Stock V16 · FM1 Open V14 · Felucca · SLOOP · Clipper · Melodee · Dinghy · firmware · GPL · MIT', 'Compare seven starting points, or open the full 68-project atlas with recent releases and tools.'],
 ];
 const searchIndex = chapters.map(section => ({ id: section.id, title: section.querySelector('h1,h2')?.innerText.replace(/\s+/g, ' ') || section.id, text: section.textContent.replace(/\s+/g, ' ') }));
 extraIndex.forEach(([id, keywords, text]) => { const item = searchIndex.find(row => row.id === id); item.text += ` ${keywords} ${text}`; });
