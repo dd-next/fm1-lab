@@ -10,7 +10,7 @@ for (const file of await readdir(resolve(root, 'assets'))) {
     catch (error) { failures.push(`${file}: ${error.stderr}`); }
   }
 }
-for (const file of ['index.html', 'firmware.html', 'docs/research.html']) {
+for (const file of ['index.html', 'session.html', 'firmware.html', 'docs/research.html']) {
   const full = resolve(root, file), html = await readFile(full, 'utf8');
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   if (new Set(ids).size !== ids.length) failures.push(`${file}: duplicate element IDs`);
@@ -18,7 +18,13 @@ for (const file of ['index.html', 'firmware.html', 'docs/research.html']) {
     if (/^(https?:|data:|mailto:)/.test(target)) continue;
     if (target.startsWith('#')) { if (!ids.includes(target.slice(1))) failures.push(`${file}: unknown anchor ${target}`); continue; }
     const path = resolve(dirname(full), target.split('#')[0].split('?')[0]);
-    try { await access(path); } catch { failures.push(`${file}: missing local target ${target}`); }
+    try {
+      await access(path);
+      const anchor = target.split('#')[1];
+      if (anchor && path.endsWith('.html') && !(await readFile(path, 'utf8')).includes('id="' + anchor + '"')) {
+        failures.push(`${file}: unknown anchor in ${target}`);
+      }
+    } catch { failures.push(`${file}: missing local target ${target}`); }
   }
 }
 for (const file of (await readdir(resolve(root, 'assets'))).filter(name => name.endsWith('.js'))) {

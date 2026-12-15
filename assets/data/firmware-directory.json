@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08",
+  "checkedAt": "2026-12-15",
   "baseline": "2026-11-18",
   "projects": [
     {
@@ -50,22 +50,32 @@
           "label": "Manufacturer support",
           "url": "https://forum.m-vave.com",
           "kind": "manual"
+        },
+        {
+          "label": "Panel manual · earlier stock layout",
+          "url": "https://manualf.oss-cn-hongkong.aliyuncs.com/manual/MIDI-KEYBOARD/FM-1-manual.pdf",
+          "kind": "manual"
         }
       ],
       "compatibility": {
-        "text": "Use the FM-1 package. Stock V16 and Open V14 have separate histories; their version numbers cannot establish migration compatibility.",
+        "text": "Stock V16 has eight parts and 20 shared voices. The older manual shows one part, 12 voices and 16 steps. Use the release notes for changed screens, MIDI mappings and the 64-step sequencer.",
         "source": "https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/releaseNote/firmware/FM-1.txt"
       },
       "evidence": [
         {
           "label": "Manufacturer product and download catalogue",
           "url": "https://www.cuvave.com/product?id=fm-1",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Manufacturer V16 release notes",
           "url": "https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/releaseNote/firmware/FM-1.txt",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
+        },
+        {
+          "label": "Published control reference · earlier stock layout",
+          "url": "https://manualf.oss-cn-hongkong.aliyuncs.com/manual/MIDI-KEYBOARD/FM-1-manual.pdf",
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -121,9 +131,9 @@
           "kind": "releases"
         },
         {
-          "label": "Official workbench",
+          "label": "Official workbench & browser preview",
           "url": "https://open.m-vave.com/fm1-workbench",
-          "kind": "installer"
+          "kind": "demo"
         },
         {
           "label": "Build & backup guide",
@@ -139,12 +149,12 @@
         {
           "label": "Pinned primary README",
           "url": "https://github.com/m-vave/fm1_open/blob/4c7496daac04a95ff10d1afdcc8f9ead2dbabc41/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Official V14 release",
           "url": "https://github.com/m-vave/fm1_open/releases/tag/V14",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -217,12 +227,12 @@
         {
           "label": "Pinned primary README",
           "url": "https://github.com/isod89/clipper-fm1/blob/7bc15a950a8b3fd51aec280514905448e4faaf1b/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published FM-1 release",
           "url": "https://github.com/isod89/clipper-fm1/releases/tag/v1.3.1",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -249,16 +259,16 @@
         "Browser editor and playable emulator"
       ],
       "bestFor": "Learning the common architecture behind the Felucca family.",
-      "tradeoff": "No longer actively maintained; the author has moved development to Fune, a separate project.",
+      "tradeoff": "The maintainer has moved development to Fune, although Felucca still received a maintenance release on 11 December. Fune uses a different song format.",
       "license": {
         "label": "GPL-3.0-only",
-        "url": "https://github.com/hugelton/Felucca/blob/a099e112dafc1654127ad5c9e560257dd0d31159/LICENSE"
+        "url": "https://github.com/hugelton/Felucca/blob/f5b8b5d84fa322ec662f8918d78701a7366345d9/LICENSE"
       },
       "status": "release",
-      "version": "v1.8.4",
-      "releaseDate": "2026-11-27",
-      "releaseUrl": "https://github.com/hugelton/Felucca/releases/tag/v1.8.4",
-      "revision": "a099e112dafc1654127ad5c9e560257dd0d31159",
+      "version": "v1.8.5",
+      "releaseDate": "2026-12-11",
+      "releaseUrl": "https://github.com/hugelton/Felucca/releases/tag/v1.8.5",
+      "revision": "f5b8b5d84fa322ec662f8918d78701a7366345d9",
       "prerelease": false,
       "installation": {
         "method": "Web installer",
@@ -303,26 +313,33 @@
         }
       ],
       "compatibility": {
-        "text": "UC25HQ80 (0xB36014) is recognized in 1.8.2 and later; older Felucca builds on that chip need the recovery path in the 1.8.2 notes.",
+        "text": "Storage and updates recognize UC25HQ80 from 1.8.2. Rescue recognition was fixed in 1.8.5. On that chip, owners of 1.8.1 or earlier need the specific return route in the 1.8.2 notes.",
         "source": "https://github.com/hugelton/Felucca/releases/tag/v1.8.2"
       },
       "evidence": [
         {
           "label": "Primary README",
-          "url": "https://github.com/hugelton/Felucca/blob/a099e112dafc1654127ad5c9e560257dd0d31159/README.md",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/hugelton/Felucca/blob/f5b8b5d84fa322ec662f8918d78701a7366345d9/README.md",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
-          "url": "https://github.com/hugelton/Felucca/releases/tag/v1.8.4",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/hugelton/Felucca/releases/tag/v1.8.5",
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
-        "Initializes newer LCD panels correctly.",
-        "Fixes a LOFI tone-filter overflow when changing waveform."
+        "The rescue tool accepts UC25HQ80 flash, and external MIDI clock smoothing reduces tempo jumps.",
+        "USER phrases hold 16 monophonic steps. Save a full project if the display says NO ROOM – PROJECT."
       ],
       "sinceBaseline": [
+        {
+          "tag": "v1.8.5",
+          "date": "2026-12-11",
+          "url": "https://github.com/hugelton/Felucca/releases/tag/v1.8.5",
+          "summary": "Rescue now recognizes UC25HQ80. External MIDI clock is steadier and oversized USER phrases are refused instead of being cut short.",
+          "prerelease": false
+        },
         {
           "tag": "v1.8.4",
           "date": "2026-11-27",
@@ -404,12 +421,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/ChanceTheMaker/Felucca/blob/1a345338f6eb8fadc239a043cb96c8a34e8a6c69/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
           "url": "https://github.com/ChanceTheMaker/Felucca/releases/tag/v0.9-salt14",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -487,12 +504,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/keremimo/melodee/blob/73b54d4946c945a17b28bd99462dbaa07afecca2/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
           "url": "https://github.com/keremimo/melodee/releases/tag/v2.0.0-beta.1",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -576,12 +593,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/Quixotic7/ChoralRootFM1/blob/66ea8411cae16c2767723de0499d6bfa47bbea73/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
           "url": "https://github.com/Quixotic7/ChoralRootFM1/releases/tag/v0.46",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -647,13 +664,13 @@
       "tradeoff": "Its deliberately focused instrument set suits acid rhythms more than broad multi-engine sound design.",
       "license": {
         "label": "GPL-3.0-only",
-        "url": "https://github.com/charlesvestal/fm1-x0x/blob/37dbb026c7445a04f01b1c77e23fbdf8d362450e/LICENSE"
+        "url": "https://github.com/charlesvestal/fm1-x0x/blob/7badd547e28feddd5b6b2890f08699213cf50bac/LICENSE"
       },
       "status": "release",
       "version": "v1.3.1",
       "releaseDate": "2026-11-29",
       "releaseUrl": "https://github.com/charlesvestal/fm1-x0x/releases/tag/v1.3.1",
-      "revision": "37dbb026c7445a04f01b1c77e23fbdf8d362450e",
+      "revision": "7badd547e28feddd5b6b2890f08699213cf50bac",
       "prerelease": false,
       "installation": {
         "method": "Web installer",
@@ -689,18 +706,18 @@
       ],
       "compatibility": {
         "text": "Check this exact build against your board and flash revision.",
-        "source": "https://github.com/charlesvestal/fm1-x0x/blob/37dbb026c7445a04f01b1c77e23fbdf8d362450e/README.md"
+        "source": "https://github.com/charlesvestal/fm1-x0x/blob/7badd547e28feddd5b6b2890f08699213cf50bac/README.md"
       },
       "evidence": [
         {
           "label": "Primary README",
-          "url": "https://github.com/charlesvestal/fm1-x0x/blob/37dbb026c7445a04f01b1c77e23fbdf8d362450e/README.md",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/charlesvestal/fm1-x0x/blob/7badd547e28feddd5b6b2890f08699213cf50bac/README.md",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
           "url": "https://github.com/charlesvestal/fm1-x0x/releases/tag/v1.3.1",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -797,12 +814,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth/blob/3b61f24384bcbe32b95c49c8e898c6a56ad92758/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
           "url": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth/releases/tag/ghoulbox-v2.4.1",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -883,12 +900,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/zednaked/jangada/blob/b546675f965b15704b0d9f56c38401c777d98048/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
           "url": "https://github.com/zednaked/jangada/releases/tag/v1.0.1",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -972,12 +989,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/DeadActive/hortator/blob/44c9ad4aa57bebf63f412bd552e57143c30b4065/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
           "url": "https://github.com/DeadActive/hortator/releases/tag/drum-v1.0.1",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -1055,12 +1072,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/ELI7VH/Felucca/blob/8e5c90b3a192712efc699559334c896a892442c2/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
           "url": "https://github.com/ELI7VH/Felucca/releases/tag/1.0.5.2-midi23",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -1083,19 +1100,19 @@
       "features": [
         "Animated characters with individual sounds",
         "Twenty-one beats with matching bass",
-        "FOLLOW songs, WRITE mode and saved favorites"
+        "Echo Beat, High or Low and guided songs"
       ],
       "bestFor": "Young children discovering notes, sounds and simple songs.",
       "tradeoff": "It prioritizes immediate play and guided songs over exposing conventional synth parameters.",
       "license": {
         "label": "GPL-3.0-only",
-        "url": "https://github.com/joshbartlettband-web/felucca-rainbow/blob/1bd5467e50421d90e274c40ac26c295a39cc71ee/LICENSE"
+        "url": "https://github.com/joshbartlettband-web/felucca-rainbow/blob/28f16f85ac8f1dcd52e56cb03c1f08d249f9d23d/LICENSE"
       },
       "status": "release",
-      "version": "rainbow-8",
-      "releaseDate": "2026-12-07",
-      "releaseUrl": "https://github.com/joshbartlettband-web/felucca-rainbow/releases/tag/rainbow-8",
-      "revision": "1bd5467e50421d90e274c40ac26c295a39cc71ee",
+      "version": "rainbow-9",
+      "releaseDate": "2026-12-09",
+      "releaseUrl": "https://github.com/joshbartlettband-web/felucca-rainbow/releases/tag/rainbow-9",
+      "revision": "28f16f85ac8f1dcd52e56cb03c1f08d249f9d23d",
       "prerelease": false,
       "installation": {
         "method": "Web installer",
@@ -1125,31 +1142,51 @@
         },
         {
           "label": "Controls and implementation",
-          "url": "https://github.com/joshbartlettband-web/felucca-rainbow/blob/1bd5467e50421d90e274c40ac26c295a39cc71ee/RAINBOW.md",
+          "url": "https://github.com/joshbartlettband-web/felucca-rainbow/blob/28f16f85ac8f1dcd52e56cb03c1f08d249f9d23d/RAINBOW.md",
           "kind": "manual"
         }
       ],
       "compatibility": {
         "text": "Check this exact build against your board and flash revision.",
-        "source": "https://github.com/joshbartlettband-web/felucca-rainbow/blob/1bd5467e50421d90e274c40ac26c295a39cc71ee/README.md"
+        "source": "https://github.com/joshbartlettband-web/felucca-rainbow/blob/28f16f85ac8f1dcd52e56cb03c1f08d249f9d23d/README.md"
       },
       "evidence": [
         {
           "label": "Primary README",
-          "url": "https://github.com/joshbartlettband-web/felucca-rainbow/blob/1bd5467e50421d90e274c40ac26c295a39cc71ee/README.md",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/joshbartlettband-web/felucca-rainbow/blob/28f16f85ac8f1dcd52e56cb03c1f08d249f9d23d/README.md",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
-          "url": "https://github.com/joshbartlettband-web/felucca-rainbow/releases/tag/rainbow-8",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/joshbartlettband-web/felucca-rainbow/releases/tag/rainbow-9",
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
-        "Adds persistent favorite songs to FOLLOW.",
-        "Favorites remain associated with their songs when later releases add more tunes."
+        "Adds Echo Beat rhythm imitation and High or Low ear training in every language."
       ],
       "sinceBaseline": [
+        {
+          "tag": "rainbow-9",
+          "date": "2026-12-09",
+          "url": "https://github.com/joshbartlettband-web/felucca-rainbow/releases/tag/rainbow-9",
+          "summary": "Adds Echo Beat rhythm imitation and High or Low ear training in every language.",
+          "prerelease": false
+        },
+        {
+          "tag": "rainbow-8.2",
+          "date": "2026-12-09",
+          "url": "https://github.com/joshbartlettband-web/felucca-rainbow/releases/tag/rainbow-8.2",
+          "summary": "Aligns the GUESS question mark with Rainbow Wave.",
+          "prerelease": false
+        },
+        {
+          "tag": "rainbow-8.1",
+          "date": "2026-12-09",
+          "url": "https://github.com/joshbartlettband-web/felucca-rainbow/releases/tag/rainbow-8.1",
+          "summary": "Redesigns the ALGORITHM game cards and clarifies the GUESS prompt.",
+          "prerelease": false
+        },
         {
           "tag": "rainbow-8",
           "date": "2026-12-07",
@@ -1263,12 +1300,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/math0ne/fm1-chord/blob/5117c27f094f9aa028dc663abaa2b3d61a3dbaa5/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
           "url": "https://github.com/math0ne/fm1-chord/releases/tag/v0.3",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -1298,18 +1335,18 @@
       "tradeoff": "Its architecture centers on two deep parts; choose the FM-1 build rather than one of the separately packaged SMK variants.",
       "license": {
         "label": "GPL-3.0-only",
-        "url": "https://github.com/oscillr/DUELL/blob/22c5c584e6f57c94d30dbaf534e0e1bc15a94c96/LICENSE"
+        "url": "https://github.com/oscillr/DUELL/blob/79ab89730767ca272091285346e61b9edb47bf06/LICENSE"
       },
       "status": "release",
       "version": "v1.5.6",
       "releaseDate": "2026-12-07",
       "releaseUrl": "https://github.com/oscillr/DUELL/releases/tag/v1.5.6",
-      "revision": "22c5c584e6f57c94d30dbaf534e0e1bc15a94c96",
+      "revision": "79ab89730767ca272091285346e61b9edb47bf06",
       "prerelease": false,
       "installation": {
         "method": "Web installer",
         "url": "https://oscillr.github.io/DUELL/install/",
-        "note": "The installer selects a device package; for manual installation use duell-1.5.6.fwsc for the FM-1 and consult its recovery guide."
+        "note": "The installer selects a device package; for manual installation use duell-1.5.6.fwsc for the FM-1 and consult its recovery guide. The separate backup page now opens a patch library without starting an automatic download."
       },
       "links": [
         {
@@ -1344,24 +1381,24 @@
         },
         {
           "label": "Recovery guide",
-          "url": "https://github.com/oscillr/DUELL/blob/22c5c584e6f57c94d30dbaf534e0e1bc15a94c96/docs/RECOVERY.md",
+          "url": "https://github.com/oscillr/DUELL/blob/79ab89730767ca272091285346e61b9edb47bf06/docs/RECOVERY.md",
           "kind": "manual"
         }
       ],
       "compatibility": {
         "text": "Check this exact build against your board and flash revision.",
-        "source": "https://github.com/oscillr/DUELL/blob/22c5c584e6f57c94d30dbaf534e0e1bc15a94c96/README.md"
+        "source": "https://github.com/oscillr/DUELL/blob/79ab89730767ca272091285346e61b9edb47bf06/README.md"
       },
       "evidence": [
         {
           "label": "Primary README",
-          "url": "https://github.com/oscillr/DUELL/blob/22c5c584e6f57c94d30dbaf534e0e1bc15a94c96/README.md",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/oscillr/DUELL/blob/79ab89730767ca272091285346e61b9edb47bf06/README.md",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
           "url": "https://github.com/oscillr/DUELL/releases/tag/v1.5.6",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -1510,12 +1547,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/okumurari2/maku/blob/fa6d95aa4c28941d06c724385ed8bb96a880e8c9/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
           "url": "https://github.com/okumurari2/maku/releases/tag/maku-v1.0",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -1598,12 +1635,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/charlesvestal/fm1-polly/blob/ba2a8dd3a2b0eb423b883c6b1487fbc59e1e6ec2/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
           "url": "https://github.com/charlesvestal/fm1-polly/releases/tag/v0.6.5",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -1691,12 +1728,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/apiel/fm1-tribe/blob/29664b28c9d8b8eb043de0739bf9dd64869958c4/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
           "url": "https://github.com/apiel/fm1-tribe/releases/tag/v0.3-beta",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -1725,13 +1762,13 @@
       "tradeoff": "It is designed around one synth rather than a multi-track groovebox.",
       "license": {
         "label": "GPL-3.0",
-        "url": "https://github.com/Gadlele/Golana/blob/dbae4640fd28e650fe2a90b81db9ef4b2098ed6a/LICENSE"
+        "url": "https://github.com/Gadlele/Golana/blob/6db5576da48dc01a014dd1f449e23f80b6d800fd/LICENSE"
       },
       "status": "release",
       "version": "golana-v1.3",
       "releaseDate": "2026-10-26",
       "releaseUrl": "https://github.com/Gadlele/Golana/releases/tag/golana-v1.3",
-      "revision": "dbae4640fd28e650fe2a90b81db9ef4b2098ed6a",
+      "revision": "6db5576da48dc01a014dd1f449e23f80b6d800fd",
       "prerelease": false,
       "installation": {
         "method": "Web installer",
@@ -1762,18 +1799,18 @@
       ],
       "compatibility": {
         "text": "Check this exact build against your board and flash revision.",
-        "source": "https://github.com/Gadlele/Golana/blob/dbae4640fd28e650fe2a90b81db9ef4b2098ed6a/README.md"
+        "source": "https://github.com/Gadlele/Golana/blob/6db5576da48dc01a014dd1f449e23f80b6d800fd/README.md"
       },
       "evidence": [
         {
           "label": "Primary README",
-          "url": "https://github.com/Gadlele/Golana/blob/dbae4640fd28e650fe2a90b81db9ef4b2098ed6a/README.md",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/Gadlele/Golana/blob/6db5576da48dc01a014dd1f449e23f80b6d800fd/README.md",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
           "url": "https://github.com/Gadlele/Golana/releases/tag/golana-v1.3",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -1801,21 +1838,21 @@
         "Retrospective takes and a browser editor"
       ],
       "bestFor": "Building complete arrangements with detailed per-step control.",
-      "tradeoff": "2.x projects require a backup for return to 1.x; a power-on pop on some FM-1s remains a known issue in 2.7.2.",
+      "tradeoff": "A DAW sending Bank 0 can switch a track to ANALOG. Turn off PROGRAM CHANGE under MENU → MIDI to keep the current engines.",
       "license": {
         "label": "GPL-3.0-only",
-        "url": "https://github.com/illuminus5/skiff/blob/392c1dfab4d8d2700e0d24f1ef61cc071d2529ab/LICENSE"
+        "url": "https://github.com/illuminus5/skiff/blob/8df2d05dd7ded400a22a272ad514db3619814a8b/LICENSE"
       },
       "status": "release",
-      "version": "v2.7.2",
-      "releaseDate": "2026-11-25",
-      "releaseUrl": "https://github.com/illuminus5/skiff/releases/tag/v2.7.2",
-      "revision": "392c1dfab4d8d2700e0d24f1ef61cc071d2529ab",
+      "version": "v2.8",
+      "releaseDate": "2026-12-12",
+      "releaseUrl": "https://github.com/illuminus5/skiff/releases/tag/v2.8",
+      "revision": "8df2d05dd7ded400a22a272ad514db3619814a8b",
       "prerelease": false,
       "installation": {
         "method": "Web installer",
         "url": "https://illuminus5.github.io/skiff/webapp/installer/",
-        "note": "Use the FM-1 package and keep a dated backup before moving between major storage generations."
+        "note": "Select skiff-2.8.fwsc for FM-1. The SMK-37 packages target other models. Keep a backup for returning to 1.x."
       },
       "links": [
         {
@@ -1851,25 +1888,31 @@
       ],
       "compatibility": {
         "text": "The README documents UC25HQ80 support from Skiff 2.2; older builds can fail to retain saves on that chip.",
-        "source": "https://github.com/illuminus5/skiff/blob/392c1dfab4d8d2700e0d24f1ef61cc071d2529ab/README.md"
+        "source": "https://github.com/illuminus5/skiff/blob/8df2d05dd7ded400a22a272ad514db3619814a8b/README.md"
       },
       "evidence": [
         {
           "label": "Primary README",
-          "url": "https://github.com/illuminus5/skiff/blob/392c1dfab4d8d2700e0d24f1ef61cc071d2529ab/README.md",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/illuminus5/skiff/blob/8df2d05dd7ded400a22a272ad514db3619814a8b/README.md",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
-          "url": "https://github.com/illuminus5/skiff/releases/tag/v2.7.2",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/illuminus5/skiff/releases/tag/v2.8",
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
-        "Fixes the roughly ten-second startup delay introduced in 2.6.",
-        "The author tested 2.7.2 startup on an FM-1; the separate SMK packages were not device-tested for this release."
+        "Choose engines by MIDI Bank Select, import sound banks in the editor and use a sharper screen view. Bank 0 selects ANALOG."
       ],
       "sinceBaseline": [
+        {
+          "tag": "v2.8",
+          "date": "2026-12-12",
+          "url": "https://github.com/illuminus5/skiff/releases/tag/v2.8",
+          "summary": "Choose engines by MIDI Bank Select, import sound banks in the editor and use a sharper screen view. Bank 0 selects ANALOG.",
+          "prerelease": false
+        },
         {
           "tag": "v2.7.2",
           "date": "2026-11-25",
@@ -1955,12 +1998,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/devrvega/LCD-4/blob/0a3a790e0250e215ac55d9dfe7470b04bff603ac/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
           "url": "https://github.com/devrvega/LCD-4/releases/tag/v1.0.0",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -1991,26 +2034,26 @@
       ],
       "summary": "A four-track instrument for physical models, drones, ensemble textures and harmony-driven performance.",
       "features": [
-        "Six engines including PHYS, DRONE and ENSEMBLE",
-        "Separate PLAY and BUILD interfaces",
-        "HARMONY routing and STASIS texture processing"
+        "Seven engines including NOISE, PHYS and DRONE",
+        "Four saved loops with VARY controls",
+        "ELASTIC sync and eight-chord progressions"
       ],
       "bestFor": "Developing layered ambient textures and linked harmonic parts.",
-      "tradeoff": "2.0 removes AFTERBURNER and changes some sounds; busy four-track patches can still shed voices audibly, and the final release package was not flashed in acceptance testing.",
+      "tradeoff": "Projects using NOISE or non-FREE sync will not open on 2.1.x. The author played a test build on an FM-1 but did not test the final package or update path on hardware.",
       "license": {
         "label": "GPL-3.0-only",
-        "url": "https://github.com/bonszaimusic/caravel/blob/6c267c7f1e6ce32ce4542543b1fce0caf904dd64/LICENSE"
+        "url": "https://github.com/bonszaimusic/caravel/blob/f0a0863e02b7b2810771c2a286796d581a045c16/LICENSE"
       },
       "status": "release",
-      "version": "v2.0.0",
-      "releaseDate": "2026-12-06",
-      "releaseUrl": "https://github.com/bonszaimusic/caravel/releases/tag/v2.0.0",
-      "revision": "6c267c7f1e6ce32ce4542543b1fce0caf904dd64",
+      "version": "v2.2.0",
+      "releaseDate": "2026-12-12",
+      "releaseUrl": "https://github.com/bonszaimusic/caravel/releases/tag/v2.2.0",
+      "revision": "f0a0863e02b7b2810771c2a286796d581a045c16",
       "prerelease": false,
       "installation": {
         "method": "Web installer",
         "url": "https://bonszaimusic.github.io/caravel/webapp/installer/",
-        "note": "Keep a 1.x backup before saving in 2.0. From 1.0.0 or 1.1.0, use Caravel's own updater first because those versions ignore the Hub update command."
+        "note": "Keep a backup before saving new projects. From 1.0.0 or 1.1.0, use Caravel’s own updater first. Those versions ignore the Hub update command."
       },
       "links": [
         {
@@ -2039,33 +2082,52 @@
           "kind": "editor"
         },
         {
-          "label": "2.0 release guide",
-          "url": "https://github.com/bonszaimusic/caravel/blob/6c267c7f1e6ce32ce4542543b1fce0caf904dd64/docs/release-200.md",
+          "label": "Current manual",
+          "url": "https://bonszaimusic.github.io/caravel/manual/",
           "kind": "manual"
         }
       ],
       "compatibility": {
         "text": "The code recognizes UC25HQ80 (0xB36014) and Puya P25Q80 (0x856014); the project explicitly has not tested a real UC25HQ80 unit.",
-        "source": "https://github.com/bonszaimusic/caravel/blob/6c267c7f1e6ce32ce4542543b1fce0caf904dd64/README.md"
+        "source": "https://github.com/bonszaimusic/caravel/blob/f0a0863e02b7b2810771c2a286796d581a045c16/README.md"
       },
       "evidence": [
         {
           "label": "Primary README",
-          "url": "https://github.com/bonszaimusic/caravel/blob/6c267c7f1e6ce32ce4542543b1fce0caf904dd64/README.md",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/bonszaimusic/caravel/blob/f0a0863e02b7b2810771c2a286796d581a045c16/README.md",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
-          "url": "https://github.com/bonszaimusic/caravel/releases/tag/v2.0.0",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/bonszaimusic/caravel/releases/tag/v2.2.0",
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
-        "Makes the new PLAY/BUILD screens standard and adds per-track wet/dry balance.",
-        "Reduces some engine CPU cost and changes drive and physical-model sound.",
-        "Removes AFTERBURNER; old values are ignored and saved as off."
+        "Returns NOISE as engine seven, adds tempo-synced ELASTIC and makes loop melodies editable with VARY."
       ],
       "sinceBaseline": [
+        {
+          "tag": "v2.2.0",
+          "date": "2026-12-12",
+          "url": "https://github.com/bonszaimusic/caravel/releases/tag/v2.2.0",
+          "summary": "Returns NOISE as engine seven, adds tempo-synced ELASTIC and makes loop melodies editable with VARY.",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.1.1",
+          "date": "2026-12-09",
+          "url": "https://github.com/bonszaimusic/caravel/releases/tag/v2.1.1",
+          "summary": "Fixes clipped confirmations and titles on the BUILD screen.",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.1.0",
+          "date": "2026-12-08",
+          "url": "https://github.com/bonszaimusic/caravel/releases/tag/v2.1.0",
+          "summary": "Saves loops and springs with projects, adds a LOOP page and supports progressions of up to eight chords.",
+          "prerelease": false
+        },
         {
           "tag": "v2.0.0",
           "date": "2026-12-06",
@@ -2185,12 +2247,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/TheShrimpBlimp/pigeon/blob/036fb2625c6416c1841a0bf9021a52015d4c662b/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest FM-1 release and hardware assets",
           "url": "https://github.com/TheShrimpBlimp/pigeon/releases/tag/v0.5.0-beta.1",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -2269,12 +2331,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published release records",
-          "url": "https://api.github.com/repos/isod89/sloop-fm1/releases?per_page=100",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/isod89/sloop-fm1/releases",
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -2351,17 +2413,17 @@
         {
           "label": "Primary README",
           "url": "https://github.com/zvenson/dxsloop/blob/f4cca032ba34833556db866fcc6f78d674b8cedc/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published release records",
-          "url": "https://api.github.com/repos/zvenson/dxsloop/releases?per_page=100",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/zvenson/dxsloop/releases",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "4.0.2 source comparison",
           "url": "https://github.com/zvenson/dxsloop/compare/v4.0.1...v4.0.2",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -2402,7 +2464,7 @@
         "url": "https://github.com/Nicodesy06/FM1-MOVE/blob/42fc1af2a2ab6174331d2a4953f7628d6f11b7f8/LICENSING.md"
       },
       "status": "experimental",
-      "version": "Source snapshot",
+      "version": "0.3.1",
       "releaseDate": null,
       "releaseUrl": null,
       "revision": "42fc1af2a2ab6174331d2a4953f7628d6f11b7f8",
@@ -2441,21 +2503,22 @@
         {
           "label": "Primary README",
           "url": "https://github.com/Nicodesy06/FM1-MOVE/blob/42fc1af2a2ab6174331d2a4953f7628d6f11b7f8/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published release records",
-          "url": "https://api.github.com/repos/Nicodesy06/FM1-MOVE/releases?per_page=100",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/Nicodesy06/FM1-MOVE/releases",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published installer and package manifest (0.3.1)",
           "url": "https://nicodesy06.github.io/FM1-MOVE/device/",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [],
-      "sinceBaseline": []
+      "sinceBaseline": [],
+      "buildSource": "Installer build"
     },
     {
       "id": "fm1-quest",
@@ -2502,7 +2565,7 @@
           "kind": "installer"
         },
         {
-          "label": "Project site",
+          "label": "Play in the browser simulator",
           "url": "https://hericdk.github.io/fm1-quest/",
           "kind": "demo"
         },
@@ -2520,12 +2583,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/hericdk/fm1-quest/blob/70bc92765fe1559de4a038c983eabf9ed8c7f759/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published release records",
-          "url": "https://api.github.com/repos/hericdk/fm1-quest/releases?per_page=100",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/hericdk/fm1-quest/releases",
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [],
@@ -2550,20 +2613,20 @@
         "DRONE CLAY, song generation and JIANT Studio"
       ],
       "bestFor": "Creating evolving patterns, drones and complete generative songs.",
-      "tradeoff": "Recent releases change workflow; since V10.8.82 a second flash code part requires the JIANT installer. V10.8.99 removes SCL SCENE.",
+      "tradeoff": "The FM-1 build uses two code segments. The separate MPC and Live downloads on GitHub target other platforms.",
       "license": {
         "label": "GPL-3.0-only code; separate asset licenses",
-        "url": "https://github.com/juanjiant-bit/JIANT/blob/26231c4b6ca9f42b52cc8726467534a0a44e9fa2/LICENSING.md"
+        "url": "https://github.com/juanjiant-bit/JIANT/blob/61e942f05db27efe2044df8ed12c308cc68c8cc2/LICENSING.md"
       },
       "status": "release",
-      "version": "Source snapshot",
-      "releaseDate": null,
-      "releaseUrl": null,
-      "revision": "26231c4b6ca9f42b52cc8726467534a0a44e9fa2",
+      "version": "V10.9.25",
+      "releaseDate": "2026-12-14",
+      "releaseUrl": "https://github.com/juanjiant-bit/JIANT/blob/61e942f05db27efe2044df8ed12c308cc68c8cc2/CHANGELOG.md",
+      "revision": "61e942f05db27efe2044df8ed12c308cc68c8cc2",
       "installation": {
         "method": "Web installer",
         "url": "https://juanjiant-bit.github.io/JIANT/webapp/installer/",
-        "note": "Verified public installer build V10.8.99, dated 2026-12-08 in CHANGELOG, with a downloadable FM-1 package. No FM-1 GitHub Release tag; the repository’s tagged Releases target other hardware. Use this installer to write both code parts."
+        "note": "Use the JIANT installer for both code segments and make a full backup in the editor or installer first. V10.9.20 remains available in the classic channel."
       },
       "links": [
         {
@@ -2594,36 +2657,64 @@
       ],
       "compatibility": {
         "text": "Check this exact build against your board and flash revision.",
-        "source": "https://github.com/juanjiant-bit/JIANT/blob/26231c4b6ca9f42b52cc8726467534a0a44e9fa2/README.md"
+        "source": "https://github.com/juanjiant-bit/JIANT/blob/61e942f05db27efe2044df8ed12c308cc68c8cc2/README.md"
       },
       "evidence": [
         {
-          "label": "Primary README",
-          "url": "https://github.com/juanjiant-bit/JIANT/blob/26231c4b6ca9f42b52cc8726467534a0a44e9fa2/README.md",
-          "checkedAt": "2026-12-08"
+          "label": "Current FM-1 README",
+          "url": "https://github.com/juanjiant-bit/JIANT/blob/61e942f05db27efe2044df8ed12c308cc68c8cc2/README.md",
+          "checkedAt": "2026-12-15"
         },
         {
-          "label": "Published release records",
-          "url": "https://api.github.com/repos/juanjiant-bit/JIANT/releases?per_page=100",
-          "checkedAt": "2026-12-08"
+          "label": "Public build manifest",
+          "url": "https://github.com/juanjiant-bit/JIANT/blob/61e942f05db27efe2044df8ed12c308cc68c8cc2/web/PUBLIC_RELEASE.json",
+          "checkedAt": "2026-12-15"
         },
         {
-          "label": "Dated public FM-1 release history",
-          "url": "https://github.com/juanjiant-bit/JIANT/blob/26231c4b6ca9f42b52cc8726467534a0a44e9fa2/CHANGELOG.md",
-          "checkedAt": "2026-12-08"
-        },
-        {
-          "label": "Public installer package manifest (V10.8.99)",
-          "url": "https://juanjiant-bit.github.io/JIANT/webapp/installer/",
-          "checkedAt": "2026-12-08"
+          "label": "Dated public FM-1 changes",
+          "url": "https://github.com/juanjiant-bit/JIANT/blob/61e942f05db27efe2044df8ed12c308cc68c8cc2/CHANGELOG.md",
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
-        "Adds a Euclidean and harmonic arpeggiator with eleven new modes.",
-        "Colors option controls by state.",
-        "Removes SCL SCENE; existing projects play without that function."
+        "Adds a bars-by-tracks ARRANGE grid, live part recording and a per-sound octave control. The visual page now redraws only changed cells."
       ],
       "sinceBaseline": [
+        {
+          "tag": "V10.9.25 (installer release)",
+          "date": "2026-12-14",
+          "url": "https://github.com/juanjiant-bit/JIANT/blob/61e942f05db27efe2044df8ed12c308cc68c8cc2/CHANGELOG.md",
+          "summary": "Adds a bars-by-tracks ARRANGE grid, live part recording and a per-sound octave control. The visual page now redraws only changed cells.",
+          "prerelease": false
+        },
+        {
+          "tag": "V10.9.20 (installer release)",
+          "date": "2026-12-14",
+          "url": "https://github.com/juanjiant-bit/JIANT/blob/61e942f05db27efe2044df8ed12c308cc68c8cc2/CHANGELOG.md",
+          "summary": "Applies Euclidean rhythms to existing sequences, adds MIDI output per track and redesigns the visual page.",
+          "prerelease": false
+        },
+        {
+          "tag": "V10.9.07 (installer release)",
+          "date": "2026-12-09",
+          "url": "https://github.com/juanjiant-bit/JIANT/blob/61e942f05db27efe2044df8ed12c308cc68c8cc2/CHANGELOG.md",
+          "summary": "Restores the top cards with larger values and adds a chord identifier.",
+          "prerelease": false
+        },
+        {
+          "tag": "V10.9.03 (installer release)",
+          "date": "2026-12-09",
+          "url": "https://github.com/juanjiant-bit/JIANT/blob/61e942f05db27efe2044df8ed12c308cc68c8cc2/CHANGELOG.md",
+          "summary": "Enlarges knob names and the MATH visualization.",
+          "prerelease": false
+        },
+        {
+          "tag": "V10.9.02 (installer release)",
+          "date": "2026-12-08",
+          "url": "https://github.com/juanjiant-bit/JIANT/blob/61e942f05db27efe2044df8ed12c308cc68c8cc2/CHANGELOG.md",
+          "summary": "Adds user drum kits and simultaneous MIDI and audio from a single USB host device.",
+          "prerelease": false
+        },
         {
           "tag": "V10.8.99 (installer release)",
           "date": "2026-12-08",
@@ -2750,7 +2841,8 @@
           "summary": "Rebases six-track operation on V10.7.23 to address glitches and lost notes.",
           "prerelease": false
         }
-      ]
+      ],
+      "buildSource": "Installer build"
     },
     {
       "id": "orbit",
@@ -2820,12 +2912,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/dspaudio/orbit/blob/1dbb77d61236d77ef363af1f4c8620e0c2996480/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published release records",
-          "url": "https://api.github.com/repos/dspaudio/orbit/releases?per_page=100",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/dspaudio/orbit/releases",
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -2858,7 +2950,7 @@
         "url": "https://github.com/catacombius/NoteSorcery/blob/73d6cdd6d2a006fad9df4f2227757b8131fe6ef6/LICENSING.md"
       },
       "status": "experimental",
-      "version": "Source snapshot",
+      "version": "0.1",
       "releaseDate": null,
       "releaseUrl": null,
       "revision": "73d6cdd6d2a006fad9df4f2227757b8131fe6ef6",
@@ -2892,21 +2984,22 @@
         {
           "label": "Primary README",
           "url": "https://github.com/catacombius/NoteSorcery/blob/73d6cdd6d2a006fad9df4f2227757b8131fe6ef6/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published release records",
-          "url": "https://api.github.com/repos/catacombius/NoteSorcery/releases?per_page=100",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/catacombius/NoteSorcery/releases",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "NoteSorcery installer package manifest (0.1)",
           "url": "https://catacombius.github.io/NoteSorcery/webapp/installer/",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [],
-      "sinceBaseline": []
+      "sinceBaseline": [],
+      "buildSource": "Installer build"
     },
     {
       "id": "sloop-alg",
@@ -2932,7 +3025,7 @@
         "url": "https://github.com/shaw-core/Sloop_ALG02/blob/cbfcee3e79f759abffc2613b931f495d29e4c1e5/README.md#致谢与许可"
       },
       "status": "experimental",
-      "version": "Source snapshot",
+      "version": "ALG05 TEST",
       "releaseDate": null,
       "releaseUrl": null,
       "revision": "cbfcee3e79f759abffc2613b931f495d29e4c1e5",
@@ -2966,21 +3059,22 @@
         {
           "label": "Primary README",
           "url": "https://github.com/shaw-core/Sloop_ALG02/blob/cbfcee3e79f759abffc2613b931f495d29e4c1e5/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published release records",
-          "url": "https://api.github.com/repos/shaw-core/Sloop_ALG02/releases?per_page=100",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/shaw-core/Sloop_ALG02/releases",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Repository firmware package metadata",
           "url": "https://api.github.com/repos/shaw-core/Sloop_ALG02/contents/firmware",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [],
-      "sinceBaseline": []
+      "sinceBaseline": [],
+      "buildSource": "Repository package"
     },
     {
       "id": "winampfm",
@@ -3005,7 +3099,7 @@
         "url": "https://github.com/hericdk/winampFM/blob/9e3c73f969665a22b50df55d7649f414752db96b/firmware/LICENSING.md"
       },
       "status": "release",
-      "version": "Source snapshot",
+      "version": "0.9",
       "releaseDate": null,
       "releaseUrl": null,
       "revision": "9e3c73f969665a22b50df55d7649f414752db96b",
@@ -3039,24 +3133,25 @@
         {
           "label": "Primary README",
           "url": "https://github.com/hericdk/winampFM/blob/9e3c73f969665a22b50df55d7649f414752db96b/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published release records",
-          "url": "https://api.github.com/repos/hericdk/winampFM/releases?per_page=100",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/hericdk/winampFM/releases",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Repository firmware packages",
           "url": "https://api.github.com/repos/hericdk/winampFM/contents/release",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
         "Integrates SLOOP 2.8.4 note editing, arpeggiator modes and performance-effect fades.",
         "Adds scale arpeggio, the WAVE sample editor and chord display."
       ],
-      "sinceBaseline": []
+      "sinceBaseline": [],
+      "buildSource": "Repository package"
     },
     {
       "id": "no-man-sky-fm",
@@ -3078,8 +3173,8 @@
       "bestFor": "Playing a live soundtrack while exploring a game world.",
       "tradeoff": "Experimental: 3D screens can lose frames; some samples have lower rates and the NOTES piano-roll screen is not implemented.",
       "license": {
-        "label": "GPL-3.0-only code; separate asset licenses",
-        "url": "https://github.com/hericdk/nomanskyFM/blob/8ba483368b3b230fb5f097efb8790d3237606ba7/LICENSING.md"
+        "label": "GPL-3.0-only",
+        "url": "https://github.com/hericdk/nomanskyFM/blob/8ba483368b3b230fb5f097efb8790d3237606ba7/LICENSE"
       },
       "status": "experimental",
       "version": "v0.9",
@@ -3121,12 +3216,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/hericdk/nomanskyFM/blob/8ba483368b3b230fb5f097efb8790d3237606ba7/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published release records",
-          "url": "https://api.github.com/repos/hericdk/nomanskyFM/releases?per_page=100",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/hericdk/nomanskyFM/releases",
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -3205,17 +3300,17 @@
         {
           "label": "Current README",
           "url": "https://github.com/megagott/mycelium-fm1/blob/750eb125e2850acc62a8391cb742246a7c437745/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest published hardware release",
           "url": "https://github.com/megagott/mycelium-fm1/releases/tag/v1.0-test",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
-          "label": "Release history checked through 2026-12-08",
-          "url": "https://api.github.com/repos/megagott/mycelium-fm1/releases?per_page=30",
-          "checkedAt": "2026-12-08"
+          "label": "Hardware release history",
+          "url": "https://github.com/megagott/mycelium-fm1/releases",
+          "checkedAt": "2026-12-15"
         }
       ],
       "sinceBaseline": []
@@ -3241,9 +3336,9 @@
       "tradeoff": "Six voices are shared across all tracks; v3.0 changes DRIVE routing, and generative slots are not included in editor backups.",
       "status": "release",
       "installation": {
-        "method": "Web installer",
-        "url": "https://thefirmwarehub.com/",
-        "note": "Choose GR!MM in the documented hub. A UC25HQ80 unit already running GR!MM 1.0–2.0.2 requires the special download-mode recovery procedure in the README."
+        "method": "Release download",
+        "url": "https://github.com/GRiMMBIENT/grimm/releases/tag/v3.0",
+        "note": "Start with the author’s release and project hub. A UC25HQ80 unit running GR!MM 1.0–2.0.2 requires the special download-mode recovery procedure in the README."
       },
       "links": [
         {
@@ -3299,17 +3394,17 @@
         {
           "label": "Current README",
           "url": "https://github.com/GRiMMBIENT/grimm/blob/9a947e8bcc79c9288bcfc53a8deb3f7cae443a2a/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest published hardware release",
           "url": "https://github.com/GRiMMBIENT/grimm/releases/tag/v3.0",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
-          "label": "Release history checked through 2026-12-08",
-          "url": "https://api.github.com/repos/GRiMMBIENT/grimm/releases?per_page=30",
-          "checkedAt": "2026-12-08"
+          "label": "Hardware release history",
+          "url": "https://github.com/GRiMMBIENT/grimm/releases",
+          "checkedAt": "2026-12-15"
         }
       ],
       "sinceBaseline": [
@@ -3335,12 +3430,12 @@
       ],
       "summary": "An eight-track sound-design instrument with interacting synthesis, percussion, modular voices and a live glitch looper.",
       "features": [
-        "Fifteen synth engines plus strike and percussion track types",
+        "Four-operator HYBRID FM with twelve algorithms, alongside the other synth and percussion engines",
         "WEFT builds a voice from twelve connected processing blocks",
         "Cross-track influence and a four-lane glitch looper"
       ],
       "bestFor": "Exploring modular sound design and evolving interactions between tracks.",
-      "tradeoff": "The glitch looper borrows effects memory, and its recorded audio is not saved with projects; some newer project formats cannot load in older Ravel versions.",
+      "tradeoff": "Back up PIANO projects from 1.44–1.49 first. Those tracks load with default HYBRID FM sounds in 1.50. Projects saved in 1.50 do not open on older versions.",
       "status": "release",
       "installation": {
         "method": "Web installer",
@@ -3379,36 +3474,50 @@
         "source": "https://github.com/De-Pattern/Ravel_FM1/blob/main/README.md"
       },
       "latestChanges": [
-        "Adds WEFT BITS, BITOP, BITDLY and BITWAVE blocks for eight-bit signal processing.",
-        "Compiles several infrequent routines for size to accommodate the new blocks."
+        "The third engine is HYBRID FM again. PIANO and its attack sample are removed.",
+        "Older PIANO tracks keep their steps and track settings but lose the piano sound."
       ],
       "repository": "https://github.com/De-Pattern/Ravel_FM1",
       "license": {
         "label": "GPL-3.0-only; third-party code and asset licenses",
-        "url": "https://github.com/De-Pattern/Ravel_FM1/blob/a04f2362be745d032782fd1d580336abff3e9d62/LICENSE"
+        "url": "https://github.com/De-Pattern/Ravel_FM1/blob/62626d9dcf279014827601eaf54f19a744738cf7/LICENSE"
       },
-      "version": "v1.48.0",
-      "releaseDate": "2026-11-28",
-      "releaseUrl": "https://github.com/De-Pattern/Ravel_FM1/releases/tag/v1.48.0",
-      "revision": "a04f2362be745d032782fd1d580336abff3e9d62",
+      "version": "v1.50.0",
+      "releaseDate": "2026-12-14",
+      "releaseUrl": "https://github.com/De-Pattern/Ravel_FM1/releases/tag/v1.50.0",
+      "revision": "62626d9dcf279014827601eaf54f19a744738cf7",
       "evidence": [
         {
           "label": "Current README",
-          "url": "https://github.com/De-Pattern/Ravel_FM1/blob/a04f2362be745d032782fd1d580336abff3e9d62/README.md",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/De-Pattern/Ravel_FM1/blob/62626d9dcf279014827601eaf54f19a744738cf7/README.md",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest published hardware release",
-          "url": "https://github.com/De-Pattern/Ravel_FM1/releases/tag/v1.48.0",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/De-Pattern/Ravel_FM1/releases/tag/v1.50.0",
+          "checkedAt": "2026-12-15"
         },
         {
-          "label": "Release history checked through 2026-12-08",
-          "url": "https://api.github.com/repos/De-Pattern/Ravel_FM1/releases?per_page=30",
-          "checkedAt": "2026-12-08"
+          "label": "Hardware release history",
+          "url": "https://github.com/De-Pattern/Ravel_FM1/releases",
+          "checkedAt": "2026-12-15"
         }
       ],
       "sinceBaseline": [
+        {
+          "tag": "v1.50.0",
+          "date": "2026-12-14",
+          "url": "https://github.com/De-Pattern/Ravel_FM1/releases/tag/v1.50.0",
+          "summary": "HYBRID FM replaces PIANO. Older piano sounds load as default FM and projects saved in 1.50 cannot reopen on older releases.",
+          "prerelease": false
+        },
+        {
+          "tag": "v1.49.0",
+          "date": "2026-12-14",
+          "url": "https://github.com/De-Pattern/Ravel_FM1/releases/tag/v1.49.0",
+          "summary": "Hold GLO for track mutes and solos. Switching between kit and notes retains the steps but drops parameter locks.",
+          "prerelease": false
+        },
         {
           "tag": "v1.48.0",
           "date": "2026-11-28",
@@ -3556,17 +3665,17 @@
         {
           "label": "Current README",
           "url": "https://github.com/thecemeterygates/masif-fm1/blob/9bd5bdc0b5a928ec9a3e56c9e201d8dda92556d1/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest published hardware release",
           "url": "https://github.com/thecemeterygates/masif-fm1/releases/tag/v0.1",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
-          "label": "Release history checked through 2026-12-08",
-          "url": "https://api.github.com/repos/thecemeterygates/masif-fm1/releases?per_page=30",
-          "checkedAt": "2026-12-08"
+          "label": "Hardware release history",
+          "url": "https://github.com/thecemeterygates/masif-fm1/releases",
+          "checkedAt": "2026-12-15"
         }
       ],
       "sinceBaseline": []
@@ -3648,22 +3757,22 @@
         {
           "label": "Current README",
           "url": "https://github.com/Guizmoh/Kawa-Tracker-Fm1/blob/bc7dcf8ff56fd69a93967e4fcdee56ee2af65027/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest published hardware release",
           "url": "https://github.com/Guizmoh/Kawa-Tracker-Fm1/releases/tag/v0.9",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
-          "label": "Release history checked through 2026-12-08",
-          "url": "https://api.github.com/repos/Guizmoh/Kawa-Tracker-Fm1/releases?per_page=30",
-          "checkedAt": "2026-12-08"
+          "label": "Hardware release history",
+          "url": "https://github.com/Guizmoh/Kawa-Tracker-Fm1/releases",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Repository metadata verifies untagged kawa-0.10.fwsc",
           "url": "https://api.github.com/repos/Guizmoh/Kawa-Tracker-Fm1/contents/kawa-0.10.fwsc?ref=bc7dcf8ff56fd69a93967e4fcdee56ee2af65027",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "sinceBaseline": []
@@ -3741,20 +3850,21 @@
         {
           "label": "Current README",
           "url": "https://github.com/michaeljsmalley/synthesthetic/blob/589bd0f30b68b66f78dab84debb42909131f4cad/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest published hardware release",
           "url": "https://github.com/michaeljsmalley/synthesthetic/releases/tag/v0.3-beta",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
-          "label": "Release history checked through 2026-12-08",
-          "url": "https://api.github.com/repos/michaeljsmalley/synthesthetic/releases?per_page=30",
-          "checkedAt": "2026-12-08"
+          "label": "Hardware release history",
+          "url": "https://github.com/michaeljsmalley/synthesthetic/releases",
+          "checkedAt": "2026-12-15"
         }
       ],
-      "sinceBaseline": []
+      "sinceBaseline": [],
+      "prerelease": true
     },
     {
       "id": "therefmb1rth",
@@ -3824,20 +3934,21 @@
         {
           "label": "Current README",
           "url": "https://github.com/AlexanderSeel/TheReFmB1rth/blob/5e2cc6fa89cb34241e40241054abc3433d4743e0/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Latest published hardware release",
           "url": "https://github.com/AlexanderSeel/TheReFmB1rth/releases/tag/v0.1.0-beta.18",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
-          "label": "Release history checked through 2026-12-08",
-          "url": "https://api.github.com/repos/AlexanderSeel/TheReFmB1rth/releases?per_page=30",
-          "checkedAt": "2026-12-08"
+          "label": "Hardware release history",
+          "url": "https://github.com/AlexanderSeel/TheReFmB1rth/releases",
+          "checkedAt": "2026-12-15"
         }
       ],
-      "sinceBaseline": []
+      "sinceBaseline": [],
+      "prerelease": true
     },
     {
       "id": "fomni",
@@ -3901,17 +4012,17 @@
         {
           "label": "Primary README",
           "url": "https://github.com/charlesvestal/fm1-fomni/blob/ba4797684aa09496f8a8b533396468221559ef1f/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published release metadata",
-          "url": "https://api.github.com/repos/charlesvestal/fm1-fomni/releases?per_page=50",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/charlesvestal/fm1-fomni/releases",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Hardware compatibility notes",
           "url": "https://github.com/charlesvestal/fm1-fomni/releases/tag/v0.4.1",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -4007,17 +4118,17 @@
         {
           "label": "Primary README",
           "url": "https://github.com/eatyourgreensstudio-dotcom/karma-fm1/blob/de402c47a81ce0877b0da9179236ade97ea0bb51/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published release metadata",
-          "url": "https://api.github.com/repos/eatyourgreensstudio-dotcom/karma-fm1/releases?per_page=50",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/eatyourgreensstudio-dotcom/karma-fm1/releases",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Hardware compatibility notes",
           "url": "https://github.com/eatyourgreensstudio-dotcom/karma-fm1/releases/tag/v3.0.4",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -4057,7 +4168,7 @@
         "url": "https://github.com/davydegravy/teachie-beachie-fm1/blob/4161ce105278a488a879e7eae73b8170327b51e3/LICENSE"
       },
       "status": "experimental",
-      "version": "Source snapshot",
+      "version": "0.2",
       "releaseDate": null,
       "releaseUrl": null,
       "revision": "4161ce105278a488a879e7eae73b8170327b51e3",
@@ -4091,26 +4202,27 @@
         {
           "label": "Primary README",
           "url": "https://github.com/davydegravy/teachie-beachie-fm1/blob/4161ce105278a488a879e7eae73b8170327b51e3/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published release metadata",
-          "url": "https://api.github.com/repos/davydegravy/teachie-beachie-fm1/releases?per_page=50",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/davydegravy/teachie-beachie-fm1/releases",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published project installer",
           "url": "https://davydegravy.github.io/teachie-beachie-fm1/",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Hardware compatibility notes",
           "url": "https://github.com/davydegravy/teachie-beachie-fm1/blob/main/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [],
-      "sinceBaseline": []
+      "sinceBaseline": [],
+      "buildSource": "Installer build"
     },
     {
       "id": "mashine-4-mpe",
@@ -4180,12 +4292,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/KuwaMashine/mashine-4-mpe/blob/145064a6c89210ce48c5481f2d6ce56975d48bbe/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published release metadata",
-          "url": "https://api.github.com/repos/KuwaMashine/mashine-4-mpe/releases?per_page=50",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/KuwaMashine/mashine-4-mpe/releases",
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -4277,17 +4389,17 @@
         {
           "label": "Primary README",
           "url": "https://github.com/cartesive/fumi-1/blob/fc1aa4d5dfd01fd32f5d74334f39d6c0bc833e8b/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published release metadata",
-          "url": "https://api.github.com/repos/cartesive/fumi-1/releases?per_page=50",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/cartesive/fumi-1/releases",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Hardware compatibility notes",
           "url": "https://github.com/cartesive/fumi-1/releases/tag/fumi-1.1.1",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -4317,13 +4429,13 @@
       "tradeoff": "Bluetooth clock following uses a documented 20 ms offset; USB keyboards need separate power.",
       "license": {
         "label": "Mixed: GPL-3.0-only; some BLE table rights not established",
-        "url": "https://github.com/FicusFicusov/CoralFlower/blob/83f894be8be83bac66b8d9ffdc6f9a4cb3420c92/LICENSING.md"
+        "url": "https://github.com/FicusFicusov/CoralFlower/blob/3316b0905da06ad18136d1fb33b6dd027dcef6c9/LICENSING.md"
       },
       "status": "release",
-      "version": "v8.0.1",
-      "releaseDate": "2026-12-05",
-      "releaseUrl": "https://github.com/FicusFicusov/CoralFlower/releases/tag/v8.0.1",
-      "revision": "83f894be8be83bac66b8d9ffdc6f9a4cb3420c92",
+      "version": "v8.0.2",
+      "releaseDate": "2026-12-10",
+      "releaseUrl": "https://github.com/FicusFicusov/CoralFlower/releases/tag/v8.0.2",
+      "revision": "3316b0905da06ad18136d1fb33b6dd027dcef6c9",
       "installation": {
         "method": "Web installer",
         "url": "https://ficusficusov.github.io/CoralFlower/",
@@ -4352,30 +4464,42 @@
         }
       ],
       "compatibility": {
-        "text": "v0.7 explicitly supports UC25HQ80 and Puya P25Q80H; v8.0.1 fixes autosave stalls including newer-chip units.",
+        "text": "The author documents UC25HQ80 and Puya P25Q80H support. Version 8.0.1 fixed autosave stalls and 8.0.2 restores patterns after an interrupted save.",
         "source": "https://github.com/FicusFicusov/CoralFlower/releases/tag/v0.7"
       },
       "evidence": [
         {
           "label": "Primary README",
-          "url": "https://github.com/FicusFicusov/CoralFlower/blob/83f894be8be83bac66b8d9ffdc6f9a4cb3420c92/README.md",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/FicusFicusov/CoralFlower/blob/3316b0905da06ad18136d1fb33b6dd027dcef6c9/README.md",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published release metadata",
-          "url": "https://api.github.com/repos/FicusFicusov/CoralFlower/releases?per_page=50",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/FicusFicusov/CoralFlower/releases",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Hardware compatibility notes",
           "url": "https://github.com/FicusFicusov/CoralFlower/releases/tag/v0.7",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
+        },
+        {
+          "label": "Current FM-1 release",
+          "url": "https://github.com/FicusFicusov/CoralFlower/releases/tag/v8.0.2",
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
-        "Fixes long screen stalls while autosave writes patterns, sounds and settings."
+        "Recovers patterns after interrupted autosaves. A seemingly empty song can reappear if the patterns have not been edited since."
       ],
       "sinceBaseline": [
+        {
+          "tag": "v8.0.2",
+          "date": "2026-12-10",
+          "url": "https://github.com/FicusFicusov/CoralFlower/releases/tag/v8.0.2",
+          "summary": "Recovers patterns after interrupted autosaves. A seemingly empty song can reappear if the patterns have not been edited since.",
+          "prerelease": false
+        },
         {
           "tag": "v8.0.1",
           "date": "2026-12-05",
@@ -4444,12 +4568,12 @@
         {
           "label": "Primary README",
           "url": "https://github.com/xMagElonx/fm1-guitar/blob/fbdc32935131814028f61c9b918bb86aa1ee4e0a/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published release metadata",
-          "url": "https://api.github.com/repos/xMagElonx/fm1-guitar/releases?per_page=50",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/xMagElonx/fm1-guitar/releases",
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -4481,7 +4605,7 @@
         "url": "https://github.com/RayDNoper/fm1-jambox/blob/44d6a1296a05c241ce50b4d7c81b58a34429ea13/LICENSING.md"
       },
       "status": "release",
-      "version": "Source snapshot",
+      "version": "0.8.1",
       "releaseDate": null,
       "releaseUrl": null,
       "revision": "44d6a1296a05c241ce50b4d7c81b58a34429ea13",
@@ -4515,21 +4639,22 @@
         {
           "label": "Primary README",
           "url": "https://github.com/RayDNoper/fm1-jambox/blob/44d6a1296a05c241ce50b4d7c81b58a34429ea13/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published release metadata",
-          "url": "https://api.github.com/repos/RayDNoper/fm1-jambox/releases?per_page=50",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/RayDNoper/fm1-jambox/releases",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published project installer",
           "url": "https://raydnoper.github.io/fm1-jambox/install/",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [],
-      "sinceBaseline": []
+      "sinceBaseline": [],
+      "buildSource": "Installer build"
     },
     {
       "id": "fimba-1",
@@ -4594,12 +4719,12 @@
         {
           "label": "Inspected project README",
           "url": "https://github.com/jadamsowers/fm1-fimba/blob/838aa1d233d934c8a388acaaa47358655d6bfffe/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/jadamsowers/fm1-fimba/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -4676,12 +4801,12 @@
         {
           "label": "Inspected project README",
           "url": "https://github.com/charlesvestal/fm1-amb/blob/9157f7687812ac7128564d96264036e701131587/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/charlesvestal/fm1-amb/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -4762,12 +4887,12 @@
         {
           "label": "Inspected project README",
           "url": "https://github.com/Quixotic7/PurpleMonkeyFM1/blob/8c9bba141fea1a12ab1b65d429a0d226b7e0b451/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/Quixotic7/PurpleMonkeyFM1/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -4849,17 +4974,17 @@
         {
           "label": "Inspected project README",
           "url": "https://github.com/PatttF/fm-106/blob/a17aeb58bb248933faab1075954cdc2753f8f344/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/PatttF/fm-106/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "README at hardware release 1.02",
           "url": "https://github.com/PatttF/fm-106/blob/1.02/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -4884,23 +5009,23 @@
       "features": [
         "Two oscillators per voice with sync and cross-modulation",
         "Four tracks with arpeggiators, sequencers and mixer",
-        "Scale chords, microtonal tunings and eight complete pattern slots"
+        "FM-1 Wi-Fi, Ableton Link, network MIDI and BLE MIDI"
       ],
       "bestFor": "Layered analog-style arrangements in one instrument.",
-      "tradeoff": "All four tracks share eight voices; v3.8 adds up to 5.8 ms of reverb pre-delay at low settings.",
+      "tradeoff": "Four tracks share eight voices. Enabling the radio briefly pauses audio for calibration and the radio setting persists on restart.",
       "license": {
         "label": "GPL-3.0-only; third-party notices apply",
-        "url": "https://github.com/zvenson/obervave/blob/9310ae5f19d1354a438600921638cc07ce69db80/LICENSE"
+        "url": "https://github.com/zvenson/obervave/blob/230af04fdd4b14d275f154dc1bf30ed9d0bed1b3/LICENSE"
       },
       "status": "release",
-      "version": "v3.8",
-      "releaseDate": "2026-12-05",
-      "releaseUrl": "https://github.com/zvenson/obervave/releases/tag/v3.8",
-      "revision": "9310ae5f19d1354a438600921638cc07ce69db80",
+      "version": "v4.0",
+      "releaseDate": "2026-12-13",
+      "releaseUrl": "https://github.com/zvenson/obervave/releases/tag/v4.0",
+      "revision": "230af04fdd4b14d275f154dc1bf30ed9d0bed1b3",
       "installation": {
         "method": "Release download",
-        "url": "https://github.com/zvenson/obervave/releases/tag/v3.8",
-        "note": "Choose the FM-1 .fwsc package and follow this project’s installation instructions."
+        "url": "https://github.com/zvenson/obervave/releases/tag/v4.0",
+        "note": "Use obervave-4.0.fwsc for FM-1. The SMK-37 builds do not have the radio features."
       },
       "links": [
         {
@@ -4916,26 +5041,43 @@
       ],
       "compatibility": {
         "text": "The README documents UC25HQ80 support from v3.3.1; choose the FM-1 package, not an SMK-37 build.",
-        "source": "https://github.com/zvenson/obervave/blob/9310ae5f19d1354a438600921638cc07ce69db80/README.md"
+        "source": "https://github.com/zvenson/obervave/blob/230af04fdd4b14d275f154dc1bf30ed9d0bed1b3/README.md"
       },
       "evidence": [
         {
           "label": "Inspected project README",
-          "url": "https://github.com/zvenson/obervave/blob/9310ae5f19d1354a438600921638cc07ce69db80/README.md",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/zvenson/obervave/blob/230af04fdd4b14d275f154dc1bf30ed9d0bed1b3/README.md",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/zvenson/obervave/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
+        },
+        {
+          "label": "Current FM-1 release",
+          "url": "https://github.com/zvenson/obervave/releases/tag/v4.0",
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
-        "Moves reverb and part of voice rendering to the FM-1’s second core.",
-        "Adds a battery icon to the header.",
-        "Reverb starts 5.8 ms later, compensated when configured pre-delay is at least 7 ms."
+        "Adds Wi-Fi, Ableton Link, network MIDI and Bluetooth MIDI on FM-1. The radio starts off."
       ],
       "sinceBaseline": [
+        {
+          "tag": "v4.0",
+          "date": "2026-12-13",
+          "url": "https://github.com/zvenson/obervave/releases/tag/v4.0",
+          "summary": "Adds Wi-Fi, Ableton Link, network MIDI and Bluetooth MIDI on FM-1. The radio starts off.",
+          "prerelease": false
+        },
+        {
+          "tag": "v3.9",
+          "date": "2026-12-12",
+          "url": "https://github.com/zvenson/obervave/releases/tag/v3.9",
+          "summary": "Manual PLAY now stays locked to an incoming MIDI clock even without an external START message.",
+          "prerelease": false
+        },
         {
           "tag": "v3.8",
           "date": "2026-12-05",
@@ -5055,12 +5197,12 @@
         {
           "label": "Inspected project README",
           "url": "https://github.com/charlesvestal/fm1-monk/blob/dfb4daa089da741fdf8d226594493e9d6d691ad6/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/charlesvestal/fm1-monk/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -5135,12 +5277,12 @@
         {
           "label": "Inspected project README",
           "url": "https://github.com/putchdev/opn-1/blob/9651acd3b415ef64dfbf201bd23950c2f4a43393/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/putchdev/opn-1/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -5173,7 +5315,7 @@
         "url": "https://github.com/nzimas/tonitor/blob/5a83805819ae62ea19f68f0b329aad5930da360e/LICENSE"
       },
       "status": "release",
-      "version": "Source snapshot",
+      "version": "Build 75",
       "releaseDate": null,
       "releaseUrl": null,
       "revision": "5a83805819ae62ea19f68f0b329aad5930da360e",
@@ -5212,27 +5354,28 @@
         {
           "label": "Inspected project README",
           "url": "https://github.com/nzimas/tonitor/blob/5a83805819ae62ea19f68f0b329aad5930da360e/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/nzimas/tonitor/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published repository firmware package",
           "url": "https://github.com/nzimas/tonitor/blob/5a83805819ae62ea19f68f0b329aad5930da360e/docs/firmware/tonitor.fwsc",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Undated build changelog",
           "url": "https://github.com/nzimas/tonitor/blob/5a83805819ae62ea19f68f0b329aad5930da360e/CHANGELOG.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [],
       "sinceBaseline": [],
-      "prerelease": false
+      "prerelease": false,
+      "buildSource": "Repository package"
     },
     {
       "id": "sid-1",
@@ -5291,12 +5434,12 @@
         {
           "label": "Inspected project README",
           "url": "https://github.com/putchdev/sid-1/blob/d73d09dce5cb22023ca7618a88d6fd5132ab0eeb/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/putchdev/sid-1/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -5358,12 +5501,12 @@
         {
           "label": "Inspected project README",
           "url": "https://github.com/zvenson/shineon/blob/4687e018b8be13d71a82868b8ac0838024dddd68/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/zvenson/shineon/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -5432,17 +5575,17 @@
         {
           "label": "Inspected project README",
           "url": "https://github.com/SikkenWorks/B1-Drawbar-Organ/blob/d4d8e9c769108bb6e41709ed831c7d04d92d1e12/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/SikkenWorks/B1-Drawbar-Organ/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Versioned changelog, including OTA limits",
           "url": "https://github.com/SikkenWorks/B1-Drawbar-Organ/blob/d4d8e9c769108bb6e41709ed831c7d04d92d1e12/CHANGELOG.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -5530,12 +5673,12 @@
         {
           "label": "Inspected project README",
           "url": "https://github.com/npi3pak/fm1-gator/blob/92f923e0b9fe6101d5cd422cffa5946ce20d785a/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/npi3pak/fm1-gator/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [],
@@ -5557,24 +5700,24 @@
       "summary": "A bass-focused synthesizer and drum sequencer with multiple oscillator engines and live sound-morphing tools.",
       "features": [
         "Nine engine types per oscillator, including four-operator FM",
-        "Bass and eight-track drum sequencing with parameter locks",
+        "Bass and eight-track drum sequencing with locks. GROOVE skips the cowbell lane.",
         "LFO learn, sound mutation and A/B morphing"
       ],
       "bestFor": "DnB, dubstep, dub and techno bass performance.",
       "tradeoff": "Still beta; demanding sounds can trigger its governor, reducing effects or voices to maintain audio timing.",
       "license": {
         "label": "GPL-3.0; third-party notices apply",
-        "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/blob/eb705d4d0c9219e421e7a6d5d2ee4ab2cf0ec130/LICENSING.md"
+        "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/blob/e33ccf2d65c44ed577e3a958334999298de4b2d7/LICENSING.md"
       },
       "status": "experimental",
-      "version": "v1.2.12b",
-      "releaseDate": "2026-12-07",
-      "releaseUrl": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/releases/tag/v1.2.12b",
-      "revision": "eb705d4d0c9219e421e7a6d5d2ee4ab2cf0ec130",
+      "version": "v1.2.19b",
+      "releaseDate": "2026-12-15",
+      "releaseUrl": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/releases/tag/v1.2.19b",
+      "revision": "e33ccf2d65c44ed577e3a958334999298de4b2d7",
       "installation": {
         "method": "Web installer",
         "url": "https://guizmoh.github.io/K-WASUB_Firmware_for_FM1/installer.html",
-        "note": "Latest tagged hardware package is v1.2.12b; the default README already says 1.2.13b. Confirm the package offered by the installer."
+        "note": "Choose the FM-1 build. Version 1.2.13b appeared in the source history and its changes shipped in 1.2.14b. Check the version shown before installing."
       },
       "links": [
         {
@@ -5605,40 +5748,81 @@
       ],
       "compatibility": {
         "text": "Check this exact build against your board and flash revision.",
-        "source": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/blob/eb705d4d0c9219e421e7a6d5d2ee4ab2cf0ec130/README.md"
+        "source": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/blob/e33ccf2d65c44ed577e3a958334999298de4b2d7/README.md"
       },
       "evidence": [
         {
           "label": "Inspected project README",
-          "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/blob/eb705d4d0c9219e421e7a6d5d2ee4ab2cf0ec130/README.md",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/blob/e33ccf2d65c44ed577e3a958334999298de4b2d7/README.md",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/releases",
-          "checkedAt": "2026-12-08"
-        },
-        {
-          "label": "README at latest tagged hardware release",
-          "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/blob/v1.2.12b/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Technical notes and audio governor",
-          "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/blob/eb705d4d0c9219e421e7a6d5d2ee4ab2cf0ec130/docs/TECHNICAL-NOTES.md",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/blob/e33ccf2d65c44ed577e3a958334999298de4b2d7/docs/TECHNICAL-NOTES.md",
+          "checkedAt": "2026-12-15"
         },
         {
-          "label": "Latest source comparison",
-          "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/compare/v1.2.11b...v1.2.12b",
-          "checkedAt": "2026-12-08"
+          "label": "Current FM-1 release",
+          "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/releases/tag/v1.2.19b",
+          "checkedAt": "2026-12-15"
+        },
+        {
+          "label": "Changes in 1.2.19b",
+          "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/compare/v1.2.18b...v1.2.19b",
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
-        "Shows the pattern-clear shortcut in bass and drum sequencers.",
-        "Enables LOUPE once for existing users."
+        "GROOVE omits the PERC cowbell track."
       ],
       "sinceBaseline": [
+        {
+          "tag": "v1.2.19b",
+          "date": "2026-12-15",
+          "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/releases/tag/v1.2.19b",
+          "summary": "GROOVE omits the PERC cowbell track.",
+          "prerelease": false
+        },
+        {
+          "tag": "v1.2.18b",
+          "date": "2026-12-15",
+          "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/releases/tag/v1.2.18b",
+          "summary": "Adds per-page colors in RIBBON themes and new ICE and OUTFIT defaults.",
+          "prerelease": false
+        },
+        {
+          "tag": "v1.2.17b",
+          "date": "2026-12-14",
+          "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/releases/tag/v1.2.17b",
+          "summary": "Restores wobble rate and sync to HOME K2 while K3 and K4 control sound macros.",
+          "prerelease": false
+        },
+        {
+          "tag": "v1.2.16b",
+          "date": "2026-12-14",
+          "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/releases/tag/v1.2.16b",
+          "summary": "Revises BITE and MOTION macros, labels every macro set and corrects PERFORM pad names.",
+          "prerelease": false
+        },
+        {
+          "tag": "v1.2.15b",
+          "date": "2026-12-12",
+          "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/releases/tag/v1.2.15b",
+          "summary": "Adds twelve groove presets, a VISUAL screen and latching FX pads.",
+          "prerelease": false
+        },
+        {
+          "tag": "v1.2.14b",
+          "date": "2026-12-12",
+          "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/releases/tag/v1.2.14b",
+          "summary": "Adds page help on held GLO, two macros per sound and a clear-pattern row on the sequencer pages.",
+          "prerelease": false
+        },
         {
           "tag": "v1.2.12b",
           "date": "2026-12-07",
@@ -5787,12 +5971,12 @@
         {
           "label": "Inspected project README",
           "url": "https://github.com/keremimo/saadet/blob/68f34362e85e93014bda605afd0922bec4e75053/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/keremimo/saadet/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -5866,12 +6050,12 @@
         {
           "label": "Inspected project README",
           "url": "https://github.com/zvenson/dinghy/blob/14cda7a85d867d9fce7fdc1359b811866cad360e/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/zvenson/dinghy/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -5919,9 +6103,9 @@
         "url": "https://github.com/zvenson/zp12/blob/70972d2dc0f25decec6e28b2b35f85b3f55dc491/LICENSE"
       },
       "status": "release",
-      "version": "Source snapshot",
-      "releaseDate": null,
-      "releaseUrl": null,
+      "version": "3.0",
+      "releaseDate": "2026-11-27",
+      "releaseUrl": "https://github.com/zvenson/zp12/blob/70972d2dc0f25decec6e28b2b35f85b3f55dc491/README.md#new-in-30",
       "revision": "70972d2dc0f25decec6e28b2b35f85b3f55dc491",
       "installation": {
         "method": "Web installer",
@@ -5963,17 +6147,17 @@
         {
           "label": "Inspected project README",
           "url": "https://github.com/zvenson/zp12/blob/70972d2dc0f25decec6e28b2b35f85b3f55dc491/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/zvenson/zp12/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Published 3.0 repository package",
           "url": "https://github.com/zvenson/zp12/blob/70972d2dc0f25decec6e28b2b35f85b3f55dc491/docs/install/firmware/zp12-3.0.fwsc",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -5990,7 +6174,8 @@
           "prerelease": false
         }
       ],
-      "prerelease": false
+      "prerelease": false,
+      "buildSource": "Repository package"
     },
     {
       "id": "etch",
@@ -6050,12 +6235,12 @@
         {
           "label": "Inspected project README",
           "url": "https://github.com/SikkenWorks/ETCH/blob/19166366f1a3b4b18b1ef68ece87d2f8f85a2be9/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/SikkenWorks/ETCH/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [],
@@ -6082,13 +6267,13 @@
       "tradeoff": "An organ-focused engine; upper, lower and pedal sections use organ registrations rather than independent synth engines.",
       "license": {
         "label": "GPL-3.0-only; third-party notices apply",
-        "url": "https://github.com/R-Jeb/setBfree-fm1/blob/d4dac0442970600ceffe91d2eab573f83161da77/LICENSE"
+        "url": "https://github.com/R-Jeb/setBfree-fm1/blob/97eda37f5649eaea28946dc8a8d6b98d783eb6eb/LICENSE"
       },
       "status": "release",
       "version": "v0.7.4",
       "releaseDate": "2026-12-03",
       "releaseUrl": "https://github.com/R-Jeb/setBfree-fm1/releases/tag/v0.7.4",
-      "revision": "d4dac0442970600ceffe91d2eab573f83161da77",
+      "revision": "97eda37f5649eaea28946dc8a8d6b98d783eb6eb",
       "installation": {
         "method": "Web installer",
         "url": "https://r-jeb.github.io/setBfree-fm1/",
@@ -6123,18 +6308,18 @@
       ],
       "compatibility": {
         "text": "The README reports FM-1 testing on both Puya P25Q80 and UC25HQ80 units. Choose the FM-1 package.",
-        "source": "https://github.com/R-Jeb/setBfree-fm1/blob/d4dac0442970600ceffe91d2eab573f83161da77/README.md"
+        "source": "https://github.com/R-Jeb/setBfree-fm1/blob/97eda37f5649eaea28946dc8a8d6b98d783eb6eb/README.md"
       },
       "evidence": [
         {
           "label": "Inspected project README",
-          "url": "https://github.com/R-Jeb/setBfree-fm1/blob/d4dac0442970600ceffe91d2eab573f83161da77/README.md",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/R-Jeb/setBfree-fm1/blob/97eda37f5649eaea28946dc8a8d6b98d783eb6eb/README.md",
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/R-Jeb/setBfree-fm1/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -6252,17 +6437,17 @@
         {
           "label": "Inspected project README",
           "url": "https://github.com/joelio/melisma-fm1/blob/b64b825a78b54e00d8a62a18998558a0c32ff219/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/joelio/melisma-fm1/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Versioned installation guide",
           "url": "https://github.com/joelio/melisma-fm1/blob/v1.0/docs/INSTALL.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -6347,12 +6532,12 @@
         {
           "label": "Inspected project README",
           "url": "https://github.com/R-Jeb/rdpno-fm1/blob/fe5fdbc3b60654d3251b31cad617b1f28f6e33bb/README.md",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         },
         {
           "label": "Release history and device package metadata",
           "url": "https://github.com/R-Jeb/rdpno-fm1/releases",
-          "checkedAt": "2026-12-08"
+          "checkedAt": "2026-12-15"
         }
       ],
       "latestChanges": [
@@ -6389,6 +6574,880 @@
         }
       ],
       "prerelease": false
+    },
+    {
+      "id": "soundplant",
+      "name": "SoundPlant",
+      "author": "daemon-summoner",
+      "repository": "https://github.com/daemon-summoner/fm1-soundplant",
+      "family": "independent",
+      "categories": [
+        "groovebox",
+        "drums",
+        "fm",
+        "performance"
+      ],
+      "summary": "An eight-track beat machine built on LOOM-8, with a generator that can keep your sounds and write a new groove.",
+      "features": [
+        "Nine styles from house to chiptune",
+        "Flora synthesis with 624 presets and 60 drum kits",
+        "Editable master bus and live track locks"
+      ],
+      "bestFor": "Building a backing groove quickly, then replacing parts by hand.",
+      "tradeoff": "The generator can replace a whole template. Choose Groove Only to keep the current sounds.",
+      "license": {
+        "label": "GPL-3.0-only as a whole, with MPL-2.0 files and separate asset terms",
+        "url": "https://github.com/daemon-summoner/fm1-soundplant/blob/c62a0a3bf859db1c2b3ecba10d74cad27fa6663b/LICENSING.md"
+      },
+      "status": "release",
+      "prerelease": false,
+      "version": "v2.2.0",
+      "releaseDate": "2026-12-13",
+      "releaseUrl": "https://github.com/daemon-summoner/fm1-soundplant/releases/tag/v2.2.0",
+      "revision": "c62a0a3bf859db1c2b3ecba10d74cad27fa6663b",
+      "installation": {
+        "method": "Web installer",
+        "url": "https://daemon-summoner.github.io/fm1-soundplant/install/",
+        "note": "Use the current author installer. Avoid 1.0.0, which the maintainer reports can crash shortly after boot."
+      },
+      "links": [
+        {
+          "label": "Original repository",
+          "url": "https://github.com/daemon-summoner/fm1-soundplant",
+          "kind": "source"
+        },
+        {
+          "label": "FM-1 release",
+          "url": "https://github.com/daemon-summoner/fm1-soundplant/releases/tag/v2.2.0",
+          "kind": "releases"
+        },
+        {
+          "label": "Web installer",
+          "url": "https://daemon-summoner.github.io/fm1-soundplant/install/",
+          "kind": "installer"
+        },
+        {
+          "label": "Play in browser",
+          "url": "https://daemon-summoner.github.io/fm1-soundplant/emu/",
+          "kind": "demo"
+        },
+        {
+          "label": "Manual",
+          "url": "https://github.com/daemon-summoner/fm1-soundplant/blob/c62a0a3bf859db1c2b3ecba10d74cad27fa6663b/docs/MANUAL.md",
+          "kind": "manual"
+        }
+      ],
+      "compatibility": {
+        "text": "Check this build against your FM-1 flash and display revision. The published package alone does not establish support for every board.",
+        "source": "https://github.com/daemon-summoner/fm1-soundplant/blob/c62a0a3bf859db1c2b3ecba10d74cad27fa6663b/README.md"
+      },
+      "evidence": [
+        {
+          "label": "Project README",
+          "url": "https://github.com/daemon-summoner/fm1-soundplant/blob/c62a0a3bf859db1c2b3ecba10d74cad27fa6663b/README.md",
+          "checkedAt": "2026-12-15"
+        },
+        {
+          "label": "FM-1 package and release notes",
+          "url": "https://github.com/daemon-summoner/fm1-soundplant/releases/tag/v2.2.0",
+          "checkedAt": "2026-12-15"
+        },
+        {
+          "label": "Earlier startup issue",
+          "url": "https://github.com/daemon-summoner/fm1-soundplant/releases/tag/v1.0.1",
+          "checkedAt": "2026-12-15"
+        }
+      ],
+      "latestChanges": [
+        "Expands the Flora library to 624 level-matched presets and the kit collection to 60."
+      ],
+      "sinceBaseline": [
+        {
+          "tag": "v2.2.0",
+          "date": "2026-12-13",
+          "url": "https://github.com/daemon-summoner/fm1-soundplant/releases/tag/v2.2.0",
+          "summary": "Expands the Flora library to 624 level-matched presets and the kit collection to 60.",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.1.1",
+          "date": "2026-12-12",
+          "url": "https://github.com/daemon-summoner/fm1-soundplant/releases/tag/v2.1.1",
+          "summary": "Updates the Hub listing, artwork and documentation for the six-stage game.",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.1.0",
+          "date": "2026-12-12",
+          "url": "https://github.com/daemon-summoner/fm1-soundplant/releases/tag/v2.1.0",
+          "summary": "Adds eight editable master-bus presets and revises MIDI and project handling.",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.0.0",
+          "date": "2026-12-11",
+          "url": "https://github.com/daemon-summoner/fm1-soundplant/releases/tag/v2.0.0",
+          "summary": "Introduces the nine-style beat generator and a redesigned interface.",
+          "prerelease": false
+        },
+        {
+          "tag": "v1.0.1",
+          "date": "2026-12-07",
+          "url": "https://github.com/daemon-summoner/fm1-soundplant/releases/tag/v1.0.1",
+          "summary": "Fixes a compiler-related crash on startup. The author advises against installing 1.0.0.",
+          "prerelease": false
+        },
+        {
+          "tag": "v1.0.0",
+          "date": "2026-11-29",
+          "url": "https://github.com/daemon-summoner/fm1-soundplant/releases/tag/v1.0.0",
+          "summary": "Initial 1.0 build includes demo and display changes. Superseded due to a startup crash, use a later build.",
+          "prerelease": false
+        },
+        {
+          "tag": "v0.9-beta2",
+          "date": "2026-11-21",
+          "url": "https://github.com/daemon-summoner/fm1-soundplant/releases/tag/v0.9-beta2",
+          "summary": "An early beta package. The release links its commit history without a separate feature list.",
+          "prerelease": true
+        }
+      ]
+    },
+    {
+      "id": "sizhu",
+      "name": "SiZhu · 丝竹",
+      "author": "du-song",
+      "repository": "https://github.com/du-song/fm1-sizhu",
+      "family": "felucca",
+      "categories": [
+        "performance",
+        "ambient"
+      ],
+      "summary": "Model plucked strings, bowed instruments, winds and percussion with playing techniques under four knobs.",
+      "features": [
+        "52 Chinese instruments and eight soundscapes",
+        "Equal, Pythagorean and just tuning",
+        "Browser studio with looping arrangements"
+      ],
+      "bestFor": "Playing expressive solo lines and exploring alternate tuning systems.",
+      "tradeoff": "Instrument and technique labels on the FM-1 are in Simplified Chinese.",
+      "license": {
+        "label": "AGPLv3 for new code, GPLv3 for Felucca derivatives, separate music rights",
+        "url": "https://github.com/du-song/fm1-sizhu/blob/59bbbcedd8951cb9f1816922de61aa2312901086c0c22ab53a2386ba2fa81583/LICENSE"
+      },
+      "status": "release",
+      "prerelease": false,
+      "version": "sz0049",
+      "releaseDate": "2026-12-15",
+      "releaseUrl": "https://github.com/du-song/fm1-sizhu/releases/tag/sz0049",
+      "revision": "59bbbcedd8951cb9f1816922de61aa2312901086c0c22ab53a2386ba2fa81583",
+      "installation": {
+        "method": "Web installer",
+        "url": "https://sizhu.rollingcode.org/#firmware",
+        "note": "Read the project guide and export existing slots before replacing projects in Studio."
+      },
+      "links": [
+        {
+          "label": "Original repository",
+          "url": "https://github.com/du-song/fm1-sizhu",
+          "kind": "source"
+        },
+        {
+          "label": "FM-1 release",
+          "url": "https://github.com/du-song/fm1-sizhu/releases/tag/sz0049",
+          "kind": "releases"
+        },
+        {
+          "label": "Web installer",
+          "url": "https://sizhu.rollingcode.org/#firmware",
+          "kind": "installer"
+        },
+        {
+          "label": "Play in browser",
+          "url": "https://sizhu.rollingcode.org/#projects",
+          "kind": "demo"
+        },
+        {
+          "label": "Manual",
+          "url": "https://github.com/du-song/fm1-sizhu/blob/59bbbcedd8951cb9f1816922de61aa2312901086c0c22ab53a2386ba2fa81583/doc/USAGE.md",
+          "kind": "manual"
+        }
+      ],
+      "compatibility": {
+        "text": "Check this build against your FM-1 flash and display revision. The published package alone does not establish support for every board.",
+        "source": "https://github.com/du-song/fm1-sizhu/blob/59bbbcedd8951cb9f1816922de61aa2312901086c0c22ab53a2386ba2fa81583/README.md"
+      },
+      "evidence": [
+        {
+          "label": "Project README",
+          "url": "https://github.com/du-song/fm1-sizhu/blob/59bbbcedd8951cb9f1816922de61aa2312901086c0c22ab53a2386ba2fa81583/README.md",
+          "checkedAt": "2026-12-15"
+        },
+        {
+          "label": "FM-1 package and release notes",
+          "url": "https://github.com/du-song/fm1-sizhu/releases/tag/sz0049",
+          "checkedAt": "2026-12-15"
+        }
+      ],
+      "latestChanges": [
+        "Adds seven instruments, two tuning alternatives and a fix for saving with instrument modulation."
+      ],
+      "sinceBaseline": [
+        {
+          "tag": "sz0049",
+          "date": "2026-12-15",
+          "url": "https://github.com/du-song/fm1-sizhu/releases/tag/sz0049",
+          "summary": "Adds seven instruments, two tuning alternatives and a fix for saving with instrument modulation.",
+          "prerelease": false
+        },
+        {
+          "tag": "sz0048",
+          "date": "2026-12-14",
+          "url": "https://github.com/du-song/fm1-sizhu/releases/tag/sz0048",
+          "summary": "Refines articulation on plucked strings, winds and percussion.",
+          "prerelease": false
+        },
+        {
+          "tag": "sz0047",
+          "date": "2026-12-13",
+          "url": "https://github.com/du-song/fm1-sizhu/releases/tag/sz0047",
+          "summary": "Adds browser transport controls. Projects using external clock still require that clock.",
+          "prerelease": false
+        },
+        {
+          "tag": "sz0046",
+          "date": "2026-12-13",
+          "url": "https://github.com/du-song/fm1-sizhu/releases/tag/sz0046",
+          "summary": "Reduces clicks when a new note starts before the preceding sound has finished.",
+          "prerelease": false
+        },
+        {
+          "tag": "sz0045",
+          "date": "2026-12-13",
+          "url": "https://github.com/du-song/fm1-sizhu/releases/tag/sz0045",
+          "summary": "Adds a backup and verification step for replacing projects of an unfamiliar format.",
+          "prerelease": false
+        },
+        {
+          "tag": "sz0044",
+          "date": "2026-12-13",
+          "url": "https://github.com/du-song/fm1-sizhu/releases/tag/sz0044",
+          "summary": "Opens in full-keyboard solo mode and remembers the keyboard split and selected solo part.",
+          "prerelease": false
+        }
+      ]
+    },
+    {
+      "id": "fmini-1-pro",
+      "name": "FMini-1 Pro",
+      "author": "Georgiy Mogelashvili",
+      "repository": "https://github.com/glamcoder/fmini-1-pro",
+      "family": "felucca",
+      "categories": [
+        "chords",
+        "performance"
+      ],
+      "summary": "A Model D–style synth with a playable chord mode, strum direction and an arpeggiator.",
+      "features": [
+        "HOME + ARP enters chord mode",
+        "Voicing, scale and strum controls",
+        "USB host and Bluetooth LE MIDI"
+      ],
+      "bestFor": "Turning a single note into a strummed chord and shaping an analog-style lead.",
+      "tradeoff": "SEQ REC stores one note per slot. Recorded chords play back as successive notes.",
+      "license": {
+        "label": "GPL-3.0-only with separate component notices",
+        "url": "https://github.com/glamcoder/fmini-1-pro/blob/91460741a513f678b24d71f9ebb1c308923faa04/LICENSING.md"
+      },
+      "status": "release",
+      "prerelease": false,
+      "version": "v1.0.0",
+      "releaseDate": "2026-12-14",
+      "releaseUrl": "https://github.com/glamcoder/fmini-1-pro/releases/tag/v1.0.0",
+      "revision": "91460741a513f678b24d71f9ebb1c308923faa04",
+      "installation": {
+        "method": "Web installer",
+        "url": "https://fmini1-pro.glamcoder.org/",
+        "note": "Select fmini-1-pro-fm1-1.0.0.fwsc for the FM-1. A USB controller in host mode needs external 5 V power."
+      },
+      "links": [
+        {
+          "label": "Original repository",
+          "url": "https://github.com/glamcoder/fmini-1-pro",
+          "kind": "source"
+        },
+        {
+          "label": "FM-1 release",
+          "url": "https://github.com/glamcoder/fmini-1-pro/releases/tag/v1.0.0",
+          "kind": "releases"
+        },
+        {
+          "label": "Web installer",
+          "url": "https://fmini1-pro.glamcoder.org/",
+          "kind": "installer"
+        },
+        {
+          "label": "Play in browser",
+          "url": "https://fmini1-pro.glamcoder.org/emu/",
+          "kind": "demo"
+        },
+        {
+          "label": "Manual",
+          "url": "https://github.com/glamcoder/fmini-1-pro/blob/91460741a513f678b24d71f9ebb1c308923faa04/docs/release-1.0.0.md",
+          "kind": "manual"
+        },
+        {
+          "label": "Editor",
+          "url": "https://fmini1-pro.glamcoder.org/editor/",
+          "kind": "editor"
+        }
+      ],
+      "compatibility": {
+        "text": "The author explicitly lists UC25HQ80 support. USB host and BLE MIDI are enabled in the firmware’s MIDI settings.",
+        "source": "https://github.com/glamcoder/fmini-1-pro/blob/91460741a513f678b24d71f9ebb1c308923faa04/README.md"
+      },
+      "evidence": [
+        {
+          "label": "Project README",
+          "url": "https://github.com/glamcoder/fmini-1-pro/blob/91460741a513f678b24d71f9ebb1c308923faa04/README.md",
+          "checkedAt": "2026-12-15"
+        },
+        {
+          "label": "FM-1 package and release notes",
+          "url": "https://github.com/glamcoder/fmini-1-pro/releases/tag/v1.0.0",
+          "checkedAt": "2026-12-15"
+        }
+      ],
+      "latestChanges": [
+        "Starts the Pro series with FM-1 chord mode, USB MIDI host, BLE MIDI and a patch editor."
+      ],
+      "sinceBaseline": [
+        {
+          "tag": "v1.0.0",
+          "date": "2026-12-14",
+          "url": "https://github.com/glamcoder/fmini-1-pro/releases/tag/v1.0.0",
+          "summary": "Starts the Pro series with FM-1 chord mode, USB MIDI host, BLE MIDI and a patch editor.",
+          "prerelease": false
+        }
+      ]
+    },
+    {
+      "id": "offworld",
+      "name": "OFFWORLD",
+      "author": "swtdr34mz",
+      "repository": "https://github.com/swtdr34mz-afk/OFFWORLD",
+      "family": "independent",
+      "categories": [
+        "ambient",
+        "performance"
+      ],
+      "summary": "A cinematic drone synth with detuned oscillators, swelling brass envelopes and a reverb that can freeze.",
+      "features": [
+        "Two detuned oscillators and a sine sub",
+        "Macro knobs with named settings",
+        "On-screen keyboard and MIDI CC control"
+      ],
+      "bestFor": "Performing one slow, evolving texture under a melody.",
+      "tradeoff": "A single dedicated drone engine limits the range of sound sources.",
+      "license": {
+        "label": "MPL-2.0",
+        "url": "https://github.com/swtdr34mz-afk/OFFWORLD/blob/cc789bf8efbef3db46e0e3746a19ff9617e27224/LICENSE"
+      },
+      "status": "release",
+      "prerelease": false,
+      "version": "v0.6.0",
+      "releaseDate": "2026-12-12",
+      "releaseUrl": "https://github.com/swtdr34mz-afk/OFFWORLD/releases/tag/v0.6.0",
+      "revision": "cc789bf8efbef3db46e0e3746a19ff9617e27224",
+      "installation": {
+        "method": "Release download",
+        "url": "https://github.com/swtdr34mz-afk/OFFWORLD/releases/tag/v0.6.0",
+        "note": "Read the English manual and select the OFFWORLD FM-1 package from the author’s release."
+      },
+      "links": [
+        {
+          "label": "Original repository",
+          "url": "https://github.com/swtdr34mz-afk/OFFWORLD",
+          "kind": "source"
+        },
+        {
+          "label": "FM-1 release",
+          "url": "https://github.com/swtdr34mz-afk/OFFWORLD/releases/tag/v0.6.0",
+          "kind": "releases"
+        },
+        {
+          "label": "Manual",
+          "url": "https://github.com/swtdr34mz-afk/OFFWORLD/blob/cc789bf8efbef3db46e0e3746a19ff9617e27224/docs/MANUAL.md",
+          "kind": "manual"
+        }
+      ],
+      "compatibility": {
+        "text": "Check this build against your FM-1 flash and display revision. The published package alone does not establish support for every board.",
+        "source": "https://github.com/swtdr34mz-afk/OFFWORLD/blob/cc789bf8efbef3db46e0e3746a19ff9617e27224/README.md"
+      },
+      "evidence": [
+        {
+          "label": "Project README",
+          "url": "https://github.com/swtdr34mz-afk/OFFWORLD/blob/cc789bf8efbef3db46e0e3746a19ff9617e27224/README.md",
+          "checkedAt": "2026-12-15"
+        },
+        {
+          "label": "FM-1 package and release notes",
+          "url": "https://github.com/swtdr34mz-afk/OFFWORLD/releases/tag/v0.6.0",
+          "checkedAt": "2026-12-15"
+        }
+      ],
+      "latestChanges": [
+        "Adds MIDI CC control of all page knobs starting at CC20 and preset selection by Program Change."
+      ],
+      "sinceBaseline": [
+        {
+          "tag": "v0.6.0",
+          "date": "2026-12-12",
+          "url": "https://github.com/swtdr34mz-afk/OFFWORLD/releases/tag/v0.6.0",
+          "summary": "Adds MIDI CC control of all page knobs starting at CC20 and preset selection by Program Change.",
+          "prerelease": false
+        },
+        {
+          "tag": "v0.5.0",
+          "date": "2026-11-26",
+          "url": "https://github.com/swtdr34mz-afk/OFFWORLD/releases/tag/v0.5.0",
+          "summary": "Shows the active notes, chord name, keyboard and battery on a redesigned screen.",
+          "prerelease": false
+        },
+        {
+          "tag": "v0.4.3",
+          "date": "2026-11-24",
+          "url": "https://github.com/swtdr34mz-afk/OFFWORLD/releases/tag/v0.4.3",
+          "summary": "Changes MEMORY encoding and filtering for cleaner playback.",
+          "prerelease": false
+        },
+        {
+          "tag": "v0.4.2",
+          "date": "2026-11-22",
+          "url": "https://github.com/swtdr34mz-afk/OFFWORLD/releases/tag/v0.4.2",
+          "summary": "Adjusts how the embedded film is represented for packaging and build checks.",
+          "prerelease": false
+        },
+        {
+          "tag": "v0.4.1",
+          "date": "2026-11-22",
+          "url": "https://github.com/swtdr34mz-afk/OFFWORLD/releases/tag/v0.4.1",
+          "summary": "Quiets flash writes, smooths parameter changes and revises the intro.",
+          "prerelease": false
+        }
+      ]
+    },
+    {
+      "id": "6snowflake7",
+      "name": "6 Snowflake 7",
+      "author": "sfrey",
+      "repository": "https://github.com/sfrey/6snowflake7",
+      "family": "sloop",
+      "categories": [
+        "ambient",
+        "experimental",
+        "learning"
+      ],
+      "summary": "Grow a six-armed snowflake whose arms become the sections of a generative song.",
+      "features": [
+        "Weather controls shape the composition",
+        "Four scales and six song sections",
+        "Seven-character codes recreate the same song"
+      ],
+      "bestFor": "Making a repeatable generative piece in a browser before trying it on hardware.",
+      "tradeoff": "The studio and firmware are in beta. Newer-flash hardware remains untested by the author.",
+      "license": {
+        "label": "GPL-3.0-only with platform and asset notices",
+        "url": "https://github.com/sfrey/6snowflake7/blob/a42a52722f961c393c91c1400b3baa77d18da2d9/LICENSING.md"
+      },
+      "status": "experimental",
+      "prerelease": true,
+      "version": "v0.2-beta",
+      "releaseDate": "2026-12-13",
+      "releaseUrl": "https://github.com/sfrey/6snowflake7/releases/tag/v0.2-beta",
+      "revision": "a42a52722f961c393c91c1400b3baa77d18da2d9",
+      "installation": {
+        "method": "Release download",
+        "url": "https://github.com/sfrey/6snowflake7/releases/tag/v0.2-beta",
+        "note": "Read Before you flash in the manual and back up factory flash as directed by the author."
+      },
+      "links": [
+        {
+          "label": "Original repository",
+          "url": "https://github.com/sfrey/6snowflake7",
+          "kind": "source"
+        },
+        {
+          "label": "FM-1 release",
+          "url": "https://github.com/sfrey/6snowflake7/releases/tag/v0.2-beta",
+          "kind": "releases"
+        },
+        {
+          "label": "Play in browser",
+          "url": "https://sfrey.github.io/6snowflake7/",
+          "kind": "demo"
+        },
+        {
+          "label": "Manual",
+          "url": "https://sfrey.github.io/6snowflake7/manual.html",
+          "kind": "manual"
+        }
+      ],
+      "compatibility": {
+        "text": "Author-tested on the original flash chip only. The newer chip is an untested target.",
+        "source": "https://github.com/sfrey/6snowflake7/blob/a42a52722f961c393c91c1400b3baa77d18da2d9/README.md"
+      },
+      "evidence": [
+        {
+          "label": "Project README",
+          "url": "https://github.com/sfrey/6snowflake7/blob/a42a52722f961c393c91c1400b3baa77d18da2d9/README.md",
+          "checkedAt": "2026-12-15"
+        },
+        {
+          "label": "FM-1 package and release notes",
+          "url": "https://github.com/sfrey/6snowflake7/releases/tag/v0.2-beta",
+          "checkedAt": "2026-12-15"
+        }
+      ],
+      "latestChanges": [
+        "Beta 0.2 randomizes forms and voices, adds four scales per form and revises song codes."
+      ],
+      "sinceBaseline": [
+        {
+          "tag": "v0.2-beta",
+          "date": "2026-12-13",
+          "url": "https://github.com/sfrey/6snowflake7/releases/tag/v0.2-beta",
+          "summary": "Beta 0.2 randomizes forms and voices, adds four scales per form and revises song codes.",
+          "prerelease": true
+        }
+      ]
+    },
+    {
+      "id": "xchord",
+      "name": "FM1-xchord",
+      "author": "xrcstrecords",
+      "repository": "https://github.com/xrcstrecords/fm1-xchord",
+      "family": "independent",
+      "categories": [
+        "chords",
+        "performance",
+        "groovebox"
+      ],
+      "summary": "A scale-aware chord controller that sequences notes over USB and Bluetooth LE MIDI.",
+      "features": [
+        "One-key chords or individual notes",
+        "16-step sequencer",
+        "Optional preview sound on the FM-1"
+      ],
+      "bestFor": "Playing an external synth or software instrument with harmonized MIDI.",
+      "tradeoff": "The onboard preview is off by default. Connect a MIDI sound source or enable the preview to hear it.",
+      "license": {
+        "label": "GPL-3.0-only",
+        "url": "https://github.com/xrcstrecords/fm1-xchord/blob/5333c632654868245a57e04f5c184812a487fb71/LICENSE"
+      },
+      "status": "release",
+      "prerelease": false,
+      "version": "v0.4.4",
+      "releaseDate": "2026-12-08",
+      "releaseUrl": "https://github.com/xrcstrecords/fm1-xchord/releases/tag/v0.4.4",
+      "revision": "5333c632654868245a57e04f5c184812a487fb71",
+      "installation": {
+        "method": "Web installer",
+        "url": "https://xrcstrecords.github.io/fm1-xchord/install.html",
+        "note": "Choose xchord-0.4.4.fwsc for standalone installation. The .dock file is an add-on for a different host."
+      },
+      "links": [
+        {
+          "label": "Original repository",
+          "url": "https://github.com/xrcstrecords/fm1-xchord",
+          "kind": "source"
+        },
+        {
+          "label": "FM-1 release",
+          "url": "https://github.com/xrcstrecords/fm1-xchord/releases/tag/v0.4.4",
+          "kind": "releases"
+        },
+        {
+          "label": "Web installer",
+          "url": "https://xrcstrecords.github.io/fm1-xchord/install.html",
+          "kind": "installer"
+        },
+        {
+          "label": "Play in browser",
+          "url": "https://xrcstrecords.github.io/fm1-xchord/try.html",
+          "kind": "demo"
+        },
+        {
+          "label": "Manual",
+          "url": "https://xrcstrecords.github.io/fm1-xchord/",
+          "kind": "manual"
+        }
+      ],
+      "compatibility": {
+        "text": "Check this build against your FM-1 flash and display revision. The published package alone does not establish support for every board.",
+        "source": "https://github.com/xrcstrecords/fm1-xchord/blob/5333c632654868245a57e04f5c184812a487fb71/README.md"
+      },
+      "evidence": [
+        {
+          "label": "Project README",
+          "url": "https://github.com/xrcstrecords/fm1-xchord/blob/5333c632654868245a57e04f5c184812a487fb71/README.md",
+          "checkedAt": "2026-12-15"
+        },
+        {
+          "label": "FM-1 package and release notes",
+          "url": "https://github.com/xrcstrecords/fm1-xchord/releases/tag/v0.4.4",
+          "checkedAt": "2026-12-15"
+        }
+      ],
+      "latestChanges": [
+        "Changes the standalone package identifier to avoid collisions with other firmware. Musical behavior is unchanged."
+      ],
+      "sinceBaseline": [
+        {
+          "tag": "v0.4.4",
+          "date": "2026-12-08",
+          "url": "https://github.com/xrcstrecords/fm1-xchord/releases/tag/v0.4.4",
+          "summary": "Changes the standalone package identifier to avoid collisions with other firmware. Musical behavior is unchanged.",
+          "prerelease": false
+        },
+        {
+          "tag": "v0.4.3",
+          "date": "2026-12-08",
+          "url": "https://github.com/xrcstrecords/fm1-xchord/releases/tag/v0.4.3",
+          "summary": "Improves step lighting so empty sequencer positions remain dark.",
+          "prerelease": false
+        }
+      ]
+    },
+    {
+      "id": "arctic-scream",
+      "name": "Arctic Scream",
+      "author": "PolarPatch",
+      "repository": "https://github.com/PolarPatch/Arctic-scream-FM-1",
+      "family": "sloop",
+      "categories": [
+        "ambient",
+        "performance",
+        "sampler"
+      ],
+      "summary": "Four tracks of dark drones, feedback and samples evolve under a 64-step sequencer.",
+      "features": [
+        "PLAY sustains four tones on an empty sequence",
+        "Network MIDI and an on-screen scope",
+        "Long effects and a distance control"
+      ],
+      "bestFor": "Performing ambient music with very few key presses.",
+      "tradeoff": "An empty sequence can still produce four sustained drones. Press PLAY again to release them.",
+      "license": {
+        "label": "GPL-3.0 with third-party notices",
+        "url": "https://github.com/PolarPatch/Arctic-scream-FM-1/blob/9bb81cb2bf0ceed7f37daf29be0cbc906a8fae23/LICENSING.md"
+      },
+      "status": "release",
+      "prerelease": false,
+      "version": "v2.2.1",
+      "releaseDate": "2026-12-06",
+      "releaseUrl": "https://github.com/PolarPatch/Arctic-scream-FM-1/releases/tag/v2.2.1",
+      "revision": "9bb81cb2bf0ceed7f37daf29be0cbc906a8fae23",
+      "installation": {
+        "method": "Release download",
+        "url": "https://github.com/PolarPatch/Arctic-scream-FM-1/releases/tag/v2.2.1",
+        "note": "Read the recovery notes before leaving Arctic Scream 1.5 or earlier on newer flash."
+      },
+      "links": [
+        {
+          "label": "Original repository",
+          "url": "https://github.com/PolarPatch/Arctic-scream-FM-1",
+          "kind": "source"
+        },
+        {
+          "label": "FM-1 release",
+          "url": "https://github.com/PolarPatch/Arctic-scream-FM-1/releases/tag/v2.2.1",
+          "kind": "releases"
+        },
+        {
+          "label": "Play in browser",
+          "url": "https://polarpatch.github.io/Arctic-scream-FM-1/",
+          "kind": "demo"
+        },
+        {
+          "label": "Manual",
+          "url": "https://polarpatch.github.io/Arctic-scream-FM-1/manual.html",
+          "kind": "manual"
+        },
+        {
+          "label": "Editor",
+          "url": "https://polarpatch.github.io/Arctic-scream-FM-1/editor.html",
+          "kind": "editor"
+        }
+      ],
+      "compatibility": {
+        "text": "The author reports UC25HQ80 save and update support from 1.5.1. Older builds on that chip require a specific recovery route.",
+        "source": "https://github.com/PolarPatch/Arctic-scream-FM-1/blob/9bb81cb2bf0ceed7f37daf29be0cbc906a8fae23/README.md"
+      },
+      "evidence": [
+        {
+          "label": "Project README",
+          "url": "https://github.com/PolarPatch/Arctic-scream-FM-1/blob/9bb81cb2bf0ceed7f37daf29be0cbc906a8fae23/README.md",
+          "checkedAt": "2026-12-15"
+        },
+        {
+          "label": "FM-1 package and release notes",
+          "url": "https://github.com/PolarPatch/Arctic-scream-FM-1/releases/tag/v2.2.1",
+          "checkedAt": "2026-12-15"
+        }
+      ],
+      "latestChanges": [
+        "Starts with four drones ready to play, adds DISTANCE to HOME and moves MORPH to the source page."
+      ],
+      "sinceBaseline": [
+        {
+          "tag": "v2.2.1",
+          "date": "2026-12-06",
+          "url": "https://github.com/PolarPatch/Arctic-scream-FM-1/releases/tag/v2.2.1",
+          "summary": "Starts with four drones ready to play, adds DISTANCE to HOME and moves MORPH to the source page.",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.2.0",
+          "date": "2026-11-30",
+          "url": "https://github.com/PolarPatch/Arctic-scream-FM-1/releases/tag/v2.2.0",
+          "summary": "Adds a scope and CELL, plus saving and chord fixes from GR!MM.",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.1.9",
+          "date": "2026-11-27",
+          "url": "https://github.com/PolarPatch/Arctic-scream-FM-1/releases/tag/v2.1.9",
+          "summary": "Adds wireless network functions including MIDI over Wi-Fi.",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.1.7",
+          "date": "2026-11-26",
+          "url": "https://github.com/PolarPatch/Arctic-scream-FM-1/releases/tag/v2.1.7",
+          "summary": "Supports a sustain pedal via MIDI CC64.",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.1.6",
+          "date": "2026-11-24",
+          "url": "https://github.com/PolarPatch/Arctic-scream-FM-1/releases/tag/v2.1.6",
+          "summary": "Adds a low, quiet drone source based on four sine waves.",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.1.5",
+          "date": "2026-11-24",
+          "url": "https://github.com/PolarPatch/Arctic-scream-FM-1/releases/tag/v2.1.5",
+          "summary": "Adds screen mirroring using the Big Screen protocol.",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.1.4",
+          "date": "2026-11-19",
+          "url": "https://github.com/PolarPatch/Arctic-scream-FM-1/releases/tag/v2.1.4",
+          "summary": "Adds software touch sensing with key velocity and pressure on the lower twenty keys.",
+          "prerelease": false
+        }
+      ]
+    },
+    {
+      "id": "fune",
+      "name": "Fune",
+      "author": "Hügelton Instruments",
+      "repository": "https://github.com/hugelton/Fune",
+      "family": "independent",
+      "categories": [
+        "groovebox",
+        "drums",
+        "experimental"
+      ],
+      "summary": "A cross-platform studio from the Felucca developer with scene chaining, plugins and multiple sequencer views.",
+      "features": [
+        "Piano roll, tracker and drum lanes",
+        "Four patterns per track and sixteen scenes",
+        "Browser workspace with FM-1 song synchronization"
+      ],
+      "bestFor": "Trying a new composition workflow across the synth and the web app.",
+      "tradeoff": "Felucca projects and plugins do not transfer. The overall release is alpha and the FM-1 port is listed as beta.",
+      "license": {
+        "label": "MPL-2.0 with separate MIT plugin SDK and third-party terms",
+        "url": "https://github.com/hugelton/Fune/blob/18248e6ba2f2c8ca3704b8eb283f55db59b4a267/LICENSING.md"
+      },
+      "status": "experimental",
+      "prerelease": true,
+      "version": "v0.0.3-alpha",
+      "releaseDate": "2026-11-29",
+      "releaseUrl": "https://github.com/hugelton/Fune/releases/tag/v0.0.3-alpha",
+      "revision": "18248e6ba2f2c8ca3704b8eb283f55db59b4a267",
+      "installation": {
+        "method": "Web installer",
+        "url": "https://hugelton.com/fune/install/",
+        "note": "Choose fune-fm1.fwsc. Save your work in its original format before moving between Felucca and Fune."
+      },
+      "links": [
+        {
+          "label": "Original repository",
+          "url": "https://github.com/hugelton/Fune",
+          "kind": "source"
+        },
+        {
+          "label": "FM-1 release",
+          "url": "https://github.com/hugelton/Fune/releases/tag/v0.0.3-alpha",
+          "kind": "releases"
+        },
+        {
+          "label": "Web installer",
+          "url": "https://hugelton.com/fune/install/",
+          "kind": "installer"
+        },
+        {
+          "label": "Play in browser",
+          "url": "https://hugelton.com/fune/app/",
+          "kind": "demo"
+        },
+        {
+          "label": "Manual",
+          "url": "https://github.com/hugelton/Fune/wiki",
+          "kind": "manual"
+        }
+      ],
+      "compatibility": {
+        "text": "The maintainer reports tests on earlier-flash FM-1 units only. Support on the newer chip remains untested.",
+        "source": "https://github.com/hugelton/Fune/blob/18248e6ba2f2c8ca3704b8eb283f55db59b4a267/README.md"
+      },
+      "evidence": [
+        {
+          "label": "Project README",
+          "url": "https://github.com/hugelton/Fune/blob/18248e6ba2f2c8ca3704b8eb283f55db59b4a267/README.md",
+          "checkedAt": "2026-12-15"
+        },
+        {
+          "label": "FM-1 package and release notes",
+          "url": "https://github.com/hugelton/Fune/releases/tag/v0.0.3-alpha",
+          "checkedAt": "2026-12-15"
+        }
+      ],
+      "latestChanges": [
+        "Revises engine controls and introduces a new song format. Older songs open, but saving in 0.0.3 prevents reopening in 0.0.2."
+      ],
+      "sinceBaseline": [
+        {
+          "tag": "v0.0.3-alpha",
+          "date": "2026-11-29",
+          "url": "https://github.com/hugelton/Fune/releases/tag/v0.0.3-alpha",
+          "summary": "Revises engine controls and introduces a new song format. Older songs open, but saving in 0.0.3 prevents reopening in 0.0.2.",
+          "prerelease": true
+        },
+        {
+          "tag": "v0.0.2-alpha",
+          "date": "2026-11-19",
+          "url": "https://github.com/hugelton/Fune/releases/tag/v0.0.2-alpha",
+          "summary": "Quantizes live recording to the nearer step and fixes a possible SAFE start after switching firmware.",
+          "prerelease": true
+        }
+      ]
     }
   ],
   "tools": [
@@ -6450,7 +7509,7 @@
       "id": "fm1-emu",
       "name": "fm1-emu",
       "category": "Emulation",
-      "summary": "Run FM-1 firmware in an emulator with display, controls and audio.",
+      "summary": "Try firmware with a virtual panel and audio. Version 0.6.0 adds MIDI learn in the desktop player and plugin, Intel Mac support and a 3D view on the web.",
       "url": "https://joakimeriksson.github.io/fm1-emu/",
       "note": "Useful for learning before installing; emulation does not establish hardware timing or compatibility. Save states are tied to the exact firmware version.",
       "links": [
@@ -6458,6 +7517,11 @@
           "label": "Source",
           "url": "https://github.com/joakimeriksson/fm1-emu",
           "kind": "manual"
+        },
+        {
+          "label": "0.6.0 release",
+          "url": "https://github.com/joakimeriksson/fm1-emu/releases/tag/v0.6.0",
+          "kind": "releases"
         }
       ]
     },
@@ -6465,7 +7529,7 @@
       "id": "dx7-editor",
       "name": "FM-1 Editor & Librarian",
       "category": "Editors",
-      "summary": "Edit DX7 voices and manage banks using a browser-based MIDI librarian.",
+      "summary": "Edit DX7 voices, receive banks over MIDI and manage shared stock V16 effects. The browser librarian includes 76 catalogue banks.",
       "url": "https://fm1-editor.com/",
       "note": "The author documents stock through V16, BaudGirl and Open support. Custom firmware must implement a compatible protocol.",
       "links": [
@@ -6480,7 +7544,7 @@
       "id": "community-workbench",
       "name": "Community FM1 Workbench",
       "category": "Editors",
-      "summary": "A separate DX7 editor, patch librarian and MIDI sequencer with a software preview.",
+      "summary": "A community DX7 patch librarian and MIDI sequencer with software previews for several instruments, including stock V16 and Melodee FM6.",
       "url": "https://fm1-workbench.web.app",
       "note": "This is a community tool, distinct from M-VAVE’s official FM1 Open workbench.",
       "links": [
@@ -6506,7 +7570,7 @@
       "category": "Firmware managers",
       "summary": "A desktop catalogue and installer for browsing and managing FM-1 firmware.",
       "url": "https://amacias.github.io/octo-vave/",
-      "note": "Distinguishes tested builds from newer available versions. Follow its compatibility list rather than assuming every catalogue item has been tested.",
+      "note": "The site distinguishes validated versions from more recent builds. Check that the version number matches the validation report.",
       "links": [
         {
           "label": "Source",
@@ -6536,7 +7600,7 @@
       "category": "Migration & recovery",
       "summary": "A Windows, macOS and Linux USB ROM-download tool for flash backup and repair.",
       "url": "https://jvitkauskas.github.io/m-apps/flasher/",
-      "note": "Read the safety and backup guide before write operations. Full-flash backup is different from a musical project export.",
+      "note": "Start with a whole-flash backup and read the author’s safety notes. Installing the optional alternative bootloader is a separate operation.",
       "links": [
         {
           "label": "Guide",
@@ -6580,7 +7644,7 @@
     "steps": [
       {
         "title": "Start with the sound and the workflow.",
-        "body": "Filter by a musical goal, compare up to three projects, then read the author’s manual. Try a browser demo or emulator when available. A convincing preview does not prove hardware timing, polyphony or board compatibility.",
+        "body": "Listen to the same eight notes on two sounds. Shortlist one instrument that does something your current one cannot, then try its browser demo. A demo helps you learn the workflow. Check board support separately.",
         "links": [
           {
             "label": "Try fm1-emu",
@@ -6591,12 +7655,18 @@
       },
       {
         "title": "Check the exact device build.",
-        "body": "Record your installed firmware and choose the FM-1 asset. Some repositories also release for Move, MPC or SMK37. Check whether the build is stable, a beta or an untagged source snapshot, and read its flash-chip and display-revision notes. Source availability alone is not evidence of a tested device build.",
-        "links": []
+        "body": "Write down the current firmware and version. On stock V16 the last GLOBE page shows the version. Choose the FM-1 asset, even if a newer tag exists for Move, MPC or SMK-37. Check the display and flash notes for your exact version and the version you want to install.",
+        "links": [
+          {
+            "label": "Manufacturer’s V16 notes",
+            "url": "https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/releaseNote/firmware/FM-1.txt",
+            "kind": "manual"
+          }
+        ]
       },
       {
         "title": "Give every kind of saved work its own backup.",
-        "body": "Export projects, user voices, DX7 banks and sample audio separately wherever the current firmware supports them. A DX7 bank cannot restore sequences, effects or samples. Full-flash backups are a separate recovery format; saved projects are not interchangeable across firmware families.",
+        "body": "Export projects, user voices, DX7 banks and sample audio separately where supported. Stock V16 Bank Export contains just 32 saved DX7 voices. It leaves out extra ENV, global FX, Voice settings, patterns and arrangement. Full-flash backups serve a separate recovery purpose.",
         "links": [
           {
             "label": "Official Open backup notes",
@@ -6642,6 +7712,11 @@
         "body": "After installation, check keys, encoders, display, MIDI input, audio output, and any USB audio you use. Save a small project, restart and load it again. If something fails, match the symptom to the documented recovery path before trying another tool.",
         "links": [
           {
+            "label": "M-Flasher documentation",
+            "url": "https://github.com/jvitkauskas/m-flasher",
+            "kind": "manual"
+          },
+          {
             "label": "Symptom-based recovery guide",
             "url": "https://thefirmwarehub.com/tools/rescue/",
             "kind": "manual"
@@ -6678,5 +7753,6 @@
         "kind": "manual"
       }
     ]
-  }
+  },
+  "previousCheck": "2026-12-08"
 }

@@ -1,3 +1,6 @@
+.hero-intro .start-session { display:inline-flex; align-items:center; gap:10px; margin-top:7px; padding:11px 17px; text-decoration:none; font-size:15px; line-height:1.55; font-weight:650; border-radius:8px; background:#d9f66f; color:#1f2817; }
+.hero-intro .start-session span { border:6px solid transparent; border-left:10px solid currentColor; border-right:0; }
+.hero-intro .start-session:hover { background:#c8e961; }
 .sidebar .catalog-nav { color: #d4eb9f; margin-top: 18px; border: 1px solid #48523d; border-radius: 8px; }
 .catalog-nav b { margin-left: auto; padding: 1px 6px; border-radius: 4px; background: #d4eb9f; color: #25301b; font-size: 12px; }
 .catalog-launch { display: grid; grid-template-columns: 120px 1fr; gap: 30px; padding: 36px; margin: 0 0 40px; border: 1px solid #c7d1b5; border-radius: 14px; background: linear-gradient(120deg, #e7eddc, #f4f5eb); }

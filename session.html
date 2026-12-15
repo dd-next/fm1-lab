@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19231c">
+  <meta name="description" content="Pick up your M-VAVE FM-1 and play three short riffs. Follow a 27-key practice keyboard, hear each phrase and try the controls on your synth.">
+  <title>First session · FM-1 Lab</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/session.css?v=1">
+</head>
+<body>
+  <a class="skip" href="#practice">Skip to the instrument</a>
+  <header class="mast"><div class="wrap">
+    <a class="brand" href="./index.html" aria-label="FM-1 Lab home"><img src="./assets/favicon.svg" width="32" height="32" alt="">FM—1 <small>LAB</small></a>
+    <nav aria-label="Explore FM-1 Lab"><a href="./index.html">Field guide</a><a href="./firmware.html">Firmware atlas</a></nav>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><p class="label">HANDS ON &nbsp; / &nbsp; 30 MINUTES</p><h1>Play your first <em>loop.</em></h1>
+      <p>Start on the firmware you already have. Listen here, then play the same eight notes on your FM-1. No cable needed.</p></div>
+      <div class="version">
+        <label for="version" class="label">WHAT’S ON YOUR FM-1?</label>
+        <select id="version">
+          <option value="unknown">I’m not sure yet</option><option value="v16">Stock V16</option>
+          <option value="older">Earlier stock firmware</option><option value="custom">FM1 Open or custom</option>
+        </select>
+        <p id="version-tip" aria-live="polite">On stock V16, the last GLOBE page shows the version. If your menus differ, keep this option.</p>
+      </div>
+    </div>
+    <noscript>To play without JavaScript, find C just left of two black keys and play C E G E · D E G C, one note per beat. Turn on JavaScript for the practice keyboard.</noscript>
+    <div class="workbench">
+      <section class="trainer" id="practice" aria-label="Interactive practice instrument">
+        <div class="trainer-top"><span class="label"><i></i> LOOP PLAYER</span><span class="label">4/4 &nbsp; · &nbsp; 2 BARS</span></div>
+        <div class="songs" role="group" aria-label="Choose a phrase">
+          <button data-song="0" aria-pressed="true"><span>01</span> Daylight</button>
+          <button data-song="1" aria-pressed="false"><span>02</span> After dark</button>
+          <button data-song="2" aria-pressed="false"><span>03</span> Low tide</button>
+        </div>
+        <div class="display">
+          <div class="display-head"><span id="key-name">C major</span><span id="readout">Ready</span></div>
+          <div id="steps" aria-label="Eight beats. Select any beat to hear it." role="group"></div>
+        </div>
+        <div class="transport">
+          <button class="play" id="play" aria-pressed="false"><span class="glyph" aria-hidden="true"></span><span id="play-text">Play loop</span></button>
+          <label class="tempo"><span>Tempo <output id="speed" for="bpm">84 BPM</output></span><input type="range" min="48" max="132" step="1" value="84" id="bpm"></label>
+          <label class="mute"><input type="checkbox" id="mute"> Beat only</label>
+        </div>
+        <div class="piano" id="keyboard" role="group" aria-label="Play the 27 keys, F3 to G5"></div>
+        <div class="keyboard-caption"><span><b></b> Notes in this riff</span><span>Tap a key to hear it</span></div>
+        <p id="player-tip">Play one key per beat. The first C sits just left of the first pair of black keys.</p>
+        <p id="audio-error" role="alert" hidden></p>
+        <a class="jump" href="#lesson">Follow the steps ↓</a>
+      </section>
+      <section class="lesson" id="lesson" aria-labelledby="step-title">
+        <div class="lesson-top"><p class="label">ON YOUR SYNTH</p><span id="progress">0 of 5 done</span></div>
+        <a class="jump" href="#practice">↑ Back to loop player</a>
+        <div id="lesson-nav" role="group" aria-label="Go to a lesson"></div>
+        <div id="lesson-copy" aria-live="polite">
+          <p class="label" id="lesson-time"></p><h2 id="step-title">Find your first note</h2>
+          <ol id="instructions"></ol>
+          <div class="examples" id="examples" hidden>
+            <p class="label" id="example-label">HEAR THE DIFFERENCE</p>
+            <div id="example-buttons" role="group" aria-labelledby="example-label"></div>
+          </div>
+          <div class="listen"><strong id="cue-label">Listen for</strong><p id="cue"></p></div>
+        </div>
+        <div class="lesson-actions"><button id="back">Back</button><button id="next">Done &amp; next</button></div>
+        <label class="completed"><input type="checkbox" id="completed"> Mark this step complete</label>
+      </section>
+    </div>
+    <section class="notes" aria-labelledby="notes-title">
+      <div><p class="label">YOUR PATCH NOTES</p><h2 id="notes-title">Keep the good take.</h2><p id="storage-note">Your progress and notes stay in this browser.</p></div>
+      <div><label for="notes">Sound, preset number, favorite change</label><textarea id="notes" rows="3" maxlength="2500" placeholder="Daylight · bank A, voice 03 · slower attack, short release…"></textarea></div>
+    </section>
+    <section class="further" aria-labelledby="next-title">
+      <p class="label">FOLLOW YOUR EARS</p><h2 id="next-title">Where to go next</h2>
+      <div class="routes">
+        <a href="./index.html#sound"><span>01 / TONE</span><b>Shape the attack</b><p>Play a bell in the sound lab. Raise the attack time and compare the first half-second.</p></a>
+        <a href="./index.html#signal"><span>02 / HARDWARE</span><b>Trace one C</b><p>Follow the key through the scanner, audio buffer and output. See why late samples click.</p></a>
+        <a href="./index.html#code"><span>03 / CODE</span><b>Read the callback</b><p>Find the 128-frame render call in FM1 Open and see where its native SDK takes over.</p></a>
+      </div>
+      <div class="picks"><h3>Try the same phrase in another instrument</h3><p>Open a project and choose its browser demo. Try <a href="./firmware.html?firmware=fmini-1-pro">FMini-1 Pro</a> for strummed chords, <a href="./firmware.html?firmware=coralflower">CoralFlower</a> for bass and harmony, or <a href="./firmware.html?firmware=sizhu">SiZhu</a> for plucked strings.</p>
+        <a href="./firmware.html?demo=1#catalog">Browse playable demos →</a><a href="./firmware.html#guide">Before changing firmware →</a></div>
+    </section>
+    <details class="help"><summary>Quiet keys, stuck notes or a different screen?</summary>
+      <p><b>Nothing from the synth?</b> Check MASTER and unplug headphones to try the built-in speaker. Use the 3.5 mm audio output for headphones. The adjacent MIDI input carries control messages. On stock V16, also check the selected Voice’s On/Off and Level.</p>
+      <p><b>Notes keep playing?</b> On stock V16, hold PLAY/STOP to clear stuck notes and stop the arpeggiator and sequencer. For other firmware, follow that project’s transport instructions. The browser player has its own Stop button.</p>
+      <p><b>Different controls?</b> These panel steps use the manufacturer’s <a href="https://manualf.oss-cn-hongkong.aliyuncs.com/manual/MIDI-KEYBOARD/FM-1-manual.pdf">English manual, pp. 1–14</a> and <a href="https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/releaseNote/firmware/FM-1.txt">V16 changes</a>. The older manual’s 16-step sequencer and 12-voice limit predate V16. FM1 Open and community projects have their own mappings.</p>
+      <p>The page synthesizes an example tone and a click locally. Your FM-1 plays independently. Tempo, keyboard position and pitch on screen assume a standard unshifted keyboard.</p>
+    </details>
+  </main>
+  <button id="stop-away" hidden>■ &nbsp; Stop loop</button>
+  <footer class="wrap"><a href="./index.html">← Field guide</a><a href="./firmware.html#updates">Firmware changes →</a></footer>
+  <script type="module" src="./assets/session.js?v=1"></script>
+</body>
+</html>

@@ -1,3 +1,6 @@
+import { loadDirectory, safeHttpUrl } from './directory-data.js?v=1';
+export { safeHttpUrl };
+
 /** Original FM-1 Lab directory UI. All project descriptions come from the dated data file. */
 const FAMILIES = { official: 'Official', felucca: 'Felucca family', sloop: 'SLOOP family', fomni: 'FoMni family', independent: 'Independent' };
 const CATEGORIES = { fm: 'FM synthesis', groovebox: 'Grooveboxes', sampler: 'Sampling', ambient: 'Ambient & generative', chords: 'Chords & harmony', drums: 'Drum machines', performance: 'Live performance', learning: 'Learn & build', experimental: 'Experiments' };
@@ -20,16 +23,19 @@ const DEFAULT_GUIDE = {
   checklist: ['I recorded my installed firmware version.', 'I read the exact destination release and hardware notes.', 'I exported projects, user voices and samples where supported.', 'I saved the documented installation and return route.', 'I know which controls, MIDI functions and saved data I will test.'],
 };
 
-export function safeHttpUrl(value) {
-  try { const url = new URL(String(value)); return /^https?:$/.test(url.protocol) ? url.href : null; } catch { return null; }
-}
+const stageKey = project => project.prerelease ? 'prerelease' : project.status;
 export function projectStage(project) { return project.prerelease ? 'Pre-release' : (STAGES[project.status] || 'Source only'); }
+export function demoUrl(project) { return safeHttpUrl(project.links?.find(link => link.kind === 'demo')?.url); }
+function searchText(value) { return value.toLowerCase().replace(/[\s_\-‐‑–]+/g, ''); }
 export function filterProjects(projects, filters = {}) {
-  const term = String(filters.search || '').trim().toLocaleLowerCase();
+  const term = searchText(String(filters.search || ''));
   return projects.filter(project => {
     const categories = project.categories || [];
-    const stageMatch = !filters.status || filters.status === 'all' || (filters.status === 'prerelease' ? project.prerelease === true : project.status === filters.status);
-    const haystack = [project.name, project.author, project.summary, project.bestFor, project.family, ...(project.features || []), ...categories].join(' ').toLocaleLowerCase();
+    const stageMatch = !filters.status || filters.status === 'all' || stageKey(project) === filters.status;
+    if (filters.demo && !demoUrl(project)) return false;
+    const haystack = [project.name, project.author, project.id, project.version, project.summary, project.bestFor, project.family,
+      project.tradeoff, project.compatibility?.text, project.installation?.note, ...(project.latestChanges || []),
+      ...(project.features || []), ...categories, ...categories.map(category => CATEGORIES[category])].map(value => searchText(String(value || ''))).join('|');
     return (!term || haystack.includes(term)) && (!filters.family || filters.family === 'all' || project.family === filters.family) && (!filters.category || filters.category === 'all' || categories.includes(filters.category)) && stageMatch;
   }).sort((a, b) => filters.sort === 'recent' ? (String(b.releaseDate || '').localeCompare(String(a.releaseDate || '')) || a.name.localeCompare(b.name)) : a.name.localeCompare(b.name));
 }
@@ -69,7 +75,8 @@ function familyIcon(family) { return ({ official: 'operator', felucca: 'wave', s
 function bootDirectory() {
   const $ = selector => document.querySelector(selector);
   let data, projects = [], projectMap = new Map(), updates = [], selected = new Set(), activeProject = null;
-  const filters = { search: '', family: 'all', category: 'all', status: 'all', sort: 'name' };
+  const defaults = { search: '', family: 'all', category: 'all', status: 'all', sort: 'name', demo: false };
+  const filters = { ...defaults };
   const detailDialog = $('#fd-detail-dialog'), compareDialog = $('#fd-compare-dialog');
   const input = $('#fd-search');
   let loading = false;
@@ -94,6 +101,31 @@ function bootDirectory() {
     history.pushState(null, '', url); closeDetail(false); renderView();
     const section = document.getElementById(view); section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
+  // Keep shared searches and the update window intact across project links and browser history.
+  function syncFiltersFromUrl() {
+    const params = new URL(location.href).searchParams;
+    filters.search = input.value = params.get('q') || '';
+    filters.demo = $('#fd-demo').checked = params.get('demo') === '1';
+    $('#fd-latest').checked = params.get('since') === 'latest';
+    for (const key of ['category', 'family', 'status', 'sort']) {
+      const select = $('#fd-' + key);
+      select.value = params.get(key) || defaults[key];
+      if (!select.value) select.value = defaults[key];
+      filters[key] = select.value;
+    }
+    syncGoalState(); renderProjects(); renderUpdates();
+  }
+  function syncUrl() {
+    const url = new URL(location.href);
+    for (const [key, value] of Object.entries(filters)) {
+      const param = key === 'search' ? 'q' : key;
+      if (value === defaults[key]) url.searchParams.delete(param);
+      else url.searchParams.set(param, value === true ? '1' : value);
+    }
+    if ($('#fd-latest').checked) url.searchParams.set('since','latest');
+    else url.searchParams.delete('since');
+    if (url.href !== location.href) history.replaceState(null, '', url);
+  }
   function syncRoute() {
     if (!data) return;
     renderView();
@@ -102,7 +134,7 @@ function bootDirectory() {
   }
   function renderStats() {
     const stats = $('#fd-stats'); stats.replaceChildren();
-    for (const [count, label] of [[projects.length, 'firmware projects'], [new Set(projects.map(p => p.family)).size, 'project groups'], [updates.length, 'recent updates'], [data.tools.length, 'tools & services']]) {
+    for (const [count, label] of [[projects.length, 'firmware projects'], [projects.filter(demoUrl).length, 'browser demos'], [updates.length, 'recent updates'], [data.tools.length, 'tools & services']]) {
       const item = node('div', 'fd-stat'); item.append(node('strong', '', String(count).padStart(2, '0')), node('span', '', label)); stats.append(item);
     }
     $('#fd-snapshot').textContent = `Sources checked · ${dateLabel(data.checkedAt, true)}`;
@@ -121,23 +153,26 @@ function bootDirectory() {
     for (const [value, label] of values) { const option = node('option', '', label); option.value = value; select.append(option); }
   }
   function resetFilters() {
-    Object.assign(filters, { search: '', family: 'all', category: 'all', status: 'all', sort: 'name' });
+    Object.assign(filters, defaults); $('#fd-demo').checked = false;
     input.value = ''; $('#fd-family').value = 'all'; $('#fd-category').value = 'all'; $('#fd-status').value = 'all'; $('#fd-sort').value = 'name'; syncGoalState(); renderProjects();
   }
   function renderProjects() {
+    syncUrl();
     const visible = filterProjects(projects, filters);
     const root = $('#fd-projects'); root.replaceChildren();
     $('#fd-result-count').replaceChildren(node('strong', '', visible.length), document.createTextNode(` of ${projects.length} projects`));
     $('#fd-empty').hidden = visible.length !== 0;
-    $('#fd-reset').disabled = !filters.search && filters.family === 'all' && filters.category === 'all' && filters.status === 'all' && filters.sort === 'name';
+    $('#fd-reset').disabled = !filters.demo && !filters.search && filters.family === 'all' && filters.category === 'all' && filters.status === 'all' && filters.sort === 'name';
     for (const project of visible) {
       const card = node('article', `fd-project fd-family-${project.family}`); card.dataset.projectId = project.id;
       const top = node('div', 'fd-card-top'); const stamp = node('div', 'fd-project-stamp'); stamp.append(icon(familyIcon(project.family))); top.append(stamp, stageTag(project));
       const family = node('p', 'fd-card-family', FAMILIES[project.family]); const name = node('h3', '', project.name);
       const summary = node('p', 'fd-card-summary', project.summary);
       const tags = node('div', 'fd-card-tags'); for (const category of project.categories.slice(0, 2)) tags.append(makeTag(CATEGORIES[category]));
-      const version = node('div', 'fd-card-version'); version.append(node('code', '', project.version || 'Source snapshot'), node('span', '', project.releaseDate ? dateLabel(project.releaseDate, true) : 'Source-led project'));
-      const footer = node('div', 'fd-card-footer'); const explore = button('Explore project ↗', 'fd-explore'); explore.setAttribute('aria-label', `Explore ${project.name}`);
+      const demo = demoUrl(project);
+      if (demo) addExternal(tags, 'Try in browser →', demo, 'fd-demo').setAttribute('aria-label', 'Try ' + project.name + ' in the browser');
+      const version = node('div', 'fd-card-version'); version.append(node('code', '', project.version || 'Source snapshot'), node('span', '', project.releaseDate ? dateLabel(project.releaseDate, true) : project.buildSource || 'Undated build'));
+      const footer = node('div', 'fd-card-footer'); const explore = button('Explore project →', 'fd-explore'); explore.setAttribute('aria-label', `Explore ${project.name}`);
       explore.addEventListener('click', () => { lastProjectTrigger = explore; openProject(project.id); });
       const compare = node('label', 'fd-compare-check'); const checkbox = node('input'); checkbox.type = 'checkbox'; checkbox.dataset.compareId = project.id; checkbox.checked = selected.has(project.id); checkbox.setAttribute('aria-label', `Compare ${project.name}`); checkbox.addEventListener('change', () => toggleCompare(project.id, checkbox.checked)); compare.append(checkbox, document.createTextNode('Compare'));
       footer.append(explore, compare); card.append(top, family, name, summary, tags, version, footer); root.append(card);
@@ -174,25 +209,30 @@ function bootDirectory() {
     const mark = node('div', 'fd-detail-mark'); mark.append(icon(familyIcon(project.family)));
     const copy = node('div'); copy.append(node('p', 'fd-eyebrow', FAMILIES[project.family])); const heading = node('h2', '', project.name); heading.id = 'fd-detail-name'; copy.append(heading, node('p', 'fd-detail-author', `By ${project.author}`));
     header.append(mark, copy); const summary = node('p', 'fd-detail-summary', project.summary);
-    const meta = node('div', 'fd-detail-meta'); meta.append(stageTag(project), makeTag(project.version || 'Source snapshot'), node('span', '', project.releaseDate ? dateLabel(project.releaseDate) : 'No dated device release established'));
+    const meta = node('div', 'fd-detail-meta'); meta.append(stageTag(project), makeTag(project.version || 'Source snapshot'), node('span', '', [project.buildSource, project.releaseDate ? dateLabel(project.releaseDate) : 'Build date unavailable'].filter(Boolean).join(' · ')));
     if (project.prerelease && project.stableVersion) meta.append(node('span', 'fd-stable-note', `Previous stable: ${project.stableVersion}`));
-    const actions = node('div', 'fd-detail-actions'); const repositoryLink = addExternal(actions, 'Original repository ↗', project.repository, 'fd-button fd-primary');
-    if (project.installation?.url && project.installation.url !== project.repository) addExternal(actions, `${project.installation.method || 'Installation instructions'} ↗`, project.installation.url, repositoryLink ? 'fd-button' : 'fd-button fd-primary');
+    const actions = node('div', 'fd-detail-actions'); const repositoryLink = addExternal(actions, 'Original repository →', project.repository, 'fd-button fd-primary');
+    const demo = demoUrl(project);
+    if (demo) addExternal(actions, demo === project.installation?.url ? 'Demo & installer →' : 'Try in browser →', demo, 'fd-button');
+    if (project.installation?.url && project.installation.url !== project.repository && project.installation.url !== demo) {
+      const label = project.id === 'stock' ? 'Product & downloads' : project.installation.method || 'Installation instructions';
+      addExternal(actions, label + ' →', project.installation.url, repositoryLink ? 'fd-button' : 'fd-button fd-primary');
+    }
     const secondaryLinks = node('div', 'fd-detail-secondary-links');
-    const seen = new Set([safeHttpUrl(project.repository), safeHttpUrl(project.installation?.url)]);
-    for (const item of project.links) { const url = safeHttpUrl(item.url); if (url && !seen.has(url)) { addExternal(secondaryLinks, `${item.label || item.kind || 'Project link'} ↗`, url); seen.add(url); } }
+    const seen = new Set([demo, safeHttpUrl(project.repository), safeHttpUrl(project.installation?.url)]);
+    for (const item of project.links) { const url = safeHttpUrl(item.url); if (url && !seen.has(url)) { addExternal(secondaryLinks, `${item.label || item.kind || 'Project link'} →`, url); seen.add(url); } }
     content.append(header, summary, meta, actions, secondaryLinks);
     const columns = node('div', 'fd-detail-columns');
     const primary = node('div'); const use = detailSection('A good fit for', project.bestFor); const features = node('ul', 'fd-feature-list'); for (const feature of project.features) features.append(node('li', '', feature)); use.append(features);
     primary.append(use, detailSection('The workflow trade-off', project.tradeoff));
     const secondary = node('div'); const install = detailSection('Before you install', project.installation?.note || 'Read the exact release’s installation and migration instructions.');
     if (project.compatibility?.text) install.append(node('p', '', project.compatibility.text));
-    addExternal(install, 'Compatibility / project notes ↗', project.compatibility?.source, 'fd-inline-source'); secondary.append(install);
-    const license = detailSection('License & source', project.license?.label || 'Not established'); addExternal(license, 'Read the project’s license ↗', project.license?.url, 'fd-inline-source');
+    addExternal(install, 'Compatibility / project notes →', project.compatibility?.source, 'fd-inline-source'); secondary.append(install);
+    const license = detailSection('License & source', project.license?.label || 'Not established'); addExternal(license, 'License information & source →', project.license?.url, 'fd-inline-source');
     if (project.revision) license.append(node('code', 'fd-revision', `Inspected revision: ${project.revision}`)); secondary.append(license); columns.append(primary, secondary); content.append(columns);
-    const changes = detailSection(project.releaseUrl ? 'In the inspected release' : 'Development snapshot');
-    if (project.latestChanges.length) { const list = node('ul', 'fd-change-list'); for (const change of project.latestChanges) list.append(node('li', '', typeof change === 'string' ? change : change.summary)); changes.append(list); } else changes.append(node('p', '', project.releaseUrl ? 'Follow the original release notes for version-specific details.' : 'This entry describes the inspected source. A source snapshot is not a promise of a ready-to-install firmware image.'));
-    addExternal(changes, 'Original release notes ↗', project.releaseUrl, 'fd-inline-source'); if (project.prerelease) addExternal(changes, 'Previous stable release ↗', project.stableReleaseUrl, 'fd-inline-source'); content.append(changes);
+    const changes = detailSection(project.buildSource || 'In the inspected release');
+    if (project.latestChanges.length) { const list = node('ul', 'fd-change-list'); for (const change of project.latestChanges) list.append(node('li', '', typeof change === 'string' ? change : change.summary)); changes.append(list); } else changes.append(node('p', '', project.releaseUrl ? 'Follow the original release notes for version-specific details.' : 'The author distributes a device build without a dated release. See the original package and hardware notes before installing.'));
+    addExternal(changes, 'Original release notes →', project.releaseUrl, 'fd-inline-source'); if (project.prerelease) addExternal(changes, 'Previous stable release →', project.stableReleaseUrl, 'fd-inline-source'); content.append(changes);
     const evidence = node('details', 'fd-evidence'); evidence.append(node('summary', '', `Sources & verification · ${dateLabel(data.checkedAt, true)}`)); const list = node('ul');
     for (const item of project.evidence) { const li = node('li'); if (addExternal(li, item.label || 'Primary source', item.url)) list.append(li); }
     evidence.append(list, node('p', '', 'This is a source-backed reading of the project, not an FM-1 Lab hardware test. Release status, compatibility and asset licenses remain version-specific.')); content.append(evidence);
@@ -223,18 +263,21 @@ function bootDirectory() {
     for (const item of items) { const th = node('th'); th.scope = 'col'; th.append(node('strong', '', item.name), node('span', '', FAMILIES[item.family])); head.append(th); } thead.append(head);
     const body = node('tbody');
     const rows = [
-      ['Best for', p => p.bestFor], ['What it offers', p => p.features.join(' · ')], ['Workflow trade-off', p => p.tradeoff], ['Availability', p => `${projectStage(p)} · ${p.version || 'Source snapshot'}`], ['Published', p => p.releaseDate ? dateLabel(p.releaseDate, true) : 'No dated release established'], ['Install route', p => p.installation?.method || 'Read project instructions'], ['Hardware notes', p => p.compatibility?.text || 'Check the exact destination release against your hardware.'], ['License', p => p.license?.label || 'Not established'],
+      ['Best for', p => p.bestFor], ['What it offers', p => p.features.join(' · ')], ['Workflow trade-off', p => p.tradeoff], ['Availability', p => `${projectStage(p)} · ${p.version || 'Source snapshot'}`], ['Published', p => p.releaseDate ? dateLabel(p.releaseDate, true) : (p.buildSource || 'Undated build') + ' · date unavailable'], ['Install route', p => p.installation?.method || 'Read project instructions'], ['Hardware notes', p => p.compatibility?.text || 'Check the exact destination release against your hardware.'], ['License', p => p.license?.label || 'Not established'],
     ];
     for (const [label, value] of rows) { const row = node('tr'); const th = node('th', '', label); th.scope = 'row'; row.append(th); for (const item of items) row.append(node('td', '', value(item))); body.append(row); }
-    const final = node('tr'); const title = node('th', '', 'Go to the source'); title.scope = 'row'; final.append(title); for (const item of items) { const td = node('td'); addExternal(td, item.repository ? 'Original project ↗' : 'Manufacturer downloads ↗', item.repository || item.installation?.url); final.append(td); } body.append(final); table.append(caption, thead, body); root.append(table);
+    const final = node('tr'); const title = node('th', '', 'Go to the source'); title.scope = 'row'; final.append(title); for (const item of items) { const td = node('td'); addExternal(td, item.repository ? 'Original project →' : 'Manufacturer downloads →', item.repository || item.installation?.url); final.append(td); } body.append(final); table.append(caption, thead, body); root.append(table);
   }
   function renderUpdates() {
-    const filter = $('#fd-update-project').value; const visible = updates.filter(row => filter === 'all' || row.project.id === filter); const root = $('#fd-updates-list'); root.replaceChildren();
+    const filter = $('#fd-update-project').value;
+    const newest = $('#fd-latest').checked;
+    const visible = updates.filter(row => (filter === 'all' || row.project.id === filter) && (!newest || row.date > data.previousCheck));
+    const root = $('#fd-updates-list'); root.replaceChildren();
     $('#fd-update-count').textContent = `${visible.length} verified update ${visible.length === 1 ? 'entry' : 'entries'} in this selection`;
     for (const release of visible) {
       const row = node('article', 'fd-update'); const stamp = node('div', 'fd-update-date', dateLabel(release.date, true)); const body = node('div', 'fd-update-body');
       const heading = node('div', 'fd-update-title'); heading.append(node('h3', '', release.project.name), makeTag(release.tag)); if (release.prerelease) heading.append(makeTag('Pre-release', 'fd-stage-prerelease'));
-      body.append(heading, node('p', '', release.summary || 'Read the author’s original update notes.')); const links = node('div', 'fd-update-links'); addExternal(links, 'Read original notes ↗', release.url); const projectLink = button('Explore this project →', 'fd-text-button'); projectLink.addEventListener('click', () => { lastProjectTrigger = projectLink; openProject(release.project.id); }); links.append(projectLink); body.append(links); row.append(stamp, body); root.append(row);
+      body.append(heading, node('p', '', release.summary || 'Read the author’s original update notes.')); const links = node('div', 'fd-update-links'); addExternal(links, 'Read original notes →', release.url); const projectLink = button('Explore this project →', 'fd-text-button'); projectLink.addEventListener('click', () => { lastProjectTrigger = projectLink; openProject(release.project.id); }); links.append(projectLink); body.append(links); row.append(stamp, body); root.append(row);
     }
     if (!visible.length) { const empty = node('div', 'fd-empty'); empty.append(node('h3', '', 'No verified updates in this window.'), node('p', '', 'An active repository may have source changes without a documented firmware release or device build.')); root.append(empty); }
   }
@@ -245,18 +288,18 @@ function bootDirectory() {
     steps.forEach((step, index) => {
       const detail = node('details', 'fd-guide-step'); detail.open = index === 0; const summary = node('summary'); summary.append(node('span', 'fd-step-index', String(index + 1).padStart(2, '0')), node('span', '', step.title), node('b', 'fd-step-toggle', '+'));
       const body = node('div', 'fd-guide-step-body'); const paragraphs = Array.isArray(step.body) ? step.body : [step.body]; for (const paragraph of paragraphs.filter(Boolean)) body.append(node('p', '', paragraph));
-      if (Array.isArray(step.links)) { const links = node('div', 'fd-guide-links'); for (const link of step.links) addExternal(links, `${link.label} ↗`, link.url); body.append(links); } detail.append(summary, body); root.append(detail);
+      if (Array.isArray(step.links)) { const links = node('div', 'fd-guide-links'); for (const link of step.links) addExternal(links, `${link.label} →`, link.url); body.append(links); } detail.append(summary, body); root.append(detail);
     });
     const checks = Array.isArray(guide.checklist) && guide.checklist.length ? guide.checklist : DEFAULT_GUIDE.checklist; const checklist = $('#fd-checklist-items'); checklist.replaceChildren(); let checked = [];
     try { const stored = JSON.parse(localStorage.getItem('fm1-directory-checklist-v1') || '[]'); if (Array.isArray(stored)) checked = stored; } catch { /* Checklist still works without browser storage. */ }
     checks.forEach((value, index) => { const label = node('label'); const input = node('input'); input.type = 'checkbox'; input.checked = checked.includes(text(value)); input.id = `fd-check-${index}`; input.addEventListener('change', () => { const values = [...checklist.querySelectorAll('input:checked')].map(control => control.nextElementSibling.textContent); try { localStorage.setItem('fm1-directory-checklist-v1', JSON.stringify(values)); } catch { /* Optional persistence. */ } }); label.append(input, node('span', '', value)); checklist.append(label); });
-    const sources = $('#fd-guide-sources'); sources.replaceChildren(); if (Array.isArray(guide.sources) && guide.sources.length) { sources.append(node('h3', '', 'Keep the original instructions close.')); for (const item of guide.sources) addExternal(sources, `${item.label} ↗`, item.url); }
+    const sources = $('#fd-guide-sources'); sources.replaceChildren(); if (Array.isArray(guide.sources) && guide.sources.length) { sources.append(node('h3', '', 'Keep the original instructions close.')); for (const item of guide.sources) addExternal(sources, `${item.label} →`, item.url); }
   }
   function renderTools() {
     const root = $('#fd-tools-list'); root.replaceChildren();
     for (const tool of data.tools) {
       const card = node('article', 'fd-tool'); const top = node('div', 'fd-tool-top'); top.append(icon(tool.category?.toLowerCase().includes('editor') ? 'operator' : 'code'), makeTag(tool.category || 'Resource')); card.append(top, node('h3', '', tool.name), node('p', '', tool.summary));
-      if (tool.note) card.append(node('p', 'fd-tool-note', tool.note)); const links = node('div', 'fd-tool-links'); addExternal(links, 'Open resource ↗', tool.url, 'fd-text-link'); for (const item of (tool.links || [])) { if (item.url !== tool.url) addExternal(links, `${item.label} ↗`, item.url); } card.append(links); root.append(card);
+      if (tool.note) card.append(node('p', 'fd-tool-note', tool.note)); const links = node('div', 'fd-tool-links'); addExternal(links, 'Open resource →', tool.url, 'fd-text-link'); for (const item of (tool.links || [])) { if (item.url !== tool.url) addExternal(links, `${item.label} →`, item.url); } card.append(links); root.append(card);
     }
     if (!data.tools.length) root.append(node('p', '', 'Find project-specific installers, editors and demos inside each firmware’s notes.'));
   }
@@ -265,9 +308,7 @@ function bootDirectory() {
     loading = true; $('#fd-retry').disabled = true;
     $('#fd-loading').hidden = false; $('#fd-error').hidden = true;
     try {
-      const response = await fetch(new URL('./data/firmware-directory.json', import.meta.url), { cache: 'no-cache' });
-      if (!response.ok) throw new Error(`Directory request returned ${response.status}`);
-      const incoming = await response.json(); if (!Array.isArray(incoming.projects) || !incoming.projects.length) throw new Error('The directory has no project records.');
+      const incoming = await loadDirectory();
       data = { ...incoming, tools: Array.isArray(incoming.tools) ? incoming.tools : [] }; projects = incoming.projects.map(normalizeProject);
       if (projects.some(p => !p.id || !p.name) || new Set(projects.map(p => p.id)).size !== projects.length) throw new Error('Project IDs must be present and unique.');
       projectMap = new Map(projects.map(project => [project.id, project]));
@@ -279,15 +320,21 @@ function bootDirectory() {
       fillSelect('#fd-family', Object.entries(FAMILIES).filter(([id]) => projects.some(p => p.family === id)));
       fillSelect('#fd-update-project', projects.filter(p => updates.some(row => row.project.id === p.id)).sort((a, b) => a.name.localeCompare(b.name)).map(p => [p.id, p.name]));
       $('#fd-update-intro').textContent = `Verified releases and dated device builds in this directory after ${dateLabel(data.baseline)} and through ${dateLabel(data.checkedAt)}. Versions belong to their own projects.`;
-      renderProjects(); renderUpdates(); renderGuide(); renderTools(); $('#fd-loading').hidden = true; syncRoute();
+      $('#fd-latest-label').textContent = 'Only updates since ' + dateLabel(data.previousCheck, true);
+      syncFiltersFromUrl(); renderGuide(); renderTools(); $('#fd-loading').hidden = true; syncRoute();
       if (['#catalog', '#updates', '#guide', '#tools'].includes(location.hash) && !new URL(location.href).searchParams.has('firmware')) document.getElementById(getView()).scrollIntoView({ block: 'start', behavior: 'auto' });
     } catch (error) { console.error('Firmware directory could not load:', error); $('#fd-loading').hidden = true; $('#fd-error').hidden = false; $('#fd-snapshot').textContent = 'Directory temporarily unavailable'; }
     finally { loading = false; $('#fd-retry').disabled = false; }
   }
-  for (const link of document.querySelectorAll('[data-view-link]')) link.addEventListener('click', event => { event.preventDefault(); navigate(link.dataset.viewLink); });
+  for (const link of document.querySelectorAll('[data-view-link]')) link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault(); navigate(link.dataset.viewLink);
+  });
   document.querySelector('.fd-hero a[href="#guide"]').addEventListener('click', event => { event.preventDefault(); navigate('guide'); });
   input.addEventListener('input', () => { filters.search = input.value; renderProjects(); });
   for (const [selector, key] of [['#fd-family', 'family'], ['#fd-category', 'category'], ['#fd-status', 'status'], ['#fd-sort', 'sort']]) $(selector).addEventListener('change', event => { filters[key] = event.target.value; syncGoalState(); renderProjects(); });
+  $('#fd-demo').addEventListener('change', event => { filters.demo = event.target.checked; renderProjects(); });
+  $('#fd-latest').addEventListener('change', () => { syncUrl(); renderUpdates(); });
   $('#fd-reset').addEventListener('click', resetFilters); document.querySelector('[data-reset-filters]').addEventListener('click', resetFilters);
   $('#fd-update-project').addEventListener('change', renderUpdates);
   $('#fd-clear-compare').addEventListener('click', () => { selected.clear(); renderTray(); syncCompareControls(); });
@@ -300,6 +347,15 @@ function bootDirectory() {
   document.addEventListener('keydown', event => {
     if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !detailDialog.open && !compareDialog.open && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) && !document.activeElement?.isContentEditable) { event.preventDefault(); if (getView() !== 'catalog') navigate('catalog'); input.focus(); }
   });
-  window.addEventListener('popstate', syncRoute); window.addEventListener('hashchange', syncRoute); $('#fd-retry').addEventListener('click', load); load();
+  window.addEventListener('popstate', () => {
+    if (!data) return;
+    syncRoute();
+    // Avoid replacing the focused project button when only a dialog opens or closes.
+    const params = new URL(location.href).searchParams;
+    if (Object.keys(filters).some(key => {
+      const value = params.get(key === 'search' ? 'q' : key);
+      return filters[key] !== (key === 'demo' ? value === '1' : value || defaults[key]);
+    }) || $('#fd-latest').checked !== (params.get('since') === 'latest')) syncFiltersFromUrl();
+  }); window.addEventListener('hashchange', syncRoute); $('#fd-retry').addEventListener('click', load); load();
 }
 if (typeof document !== 'undefined') bootDirectory();

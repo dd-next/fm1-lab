@@ -1,7 +1,8 @@
 import { mountHardware, hardwareNodes } from './hardware.js?v=2';
 import { mountSoundLab } from './sound-lab.js?v=2';
 import { mountCodeExplorer, codeTopics } from './code-explorer.js?v=2';
-import { mountFirmwares, firmwareCatalog } from './firmwares.js?v=3';
+import { mountFirmwares } from './firmwares.js?v=4';
+import { loadDirectory } from './directory-data.js?v=1';
 import { mountSignalAtlas, atlasScenarios } from './signal-atlas.js?v=3';
 import { mountOperatorExplorer } from './operator-explorer.js?v=2';
 import { mountBuildMap } from './build-map.js?v=2';
@@ -13,7 +14,6 @@ function mountSafely(mount, selector, options) {
 mountSafely(mountHardware, '#hardware-explorer');
 mountSafely(mountSoundLab, '#sound-lab');
 const codeExplorer = mountSafely(mountCodeExplorer, '#code-explorer');
-mountSafely(mountFirmwares, '#firmware-explorer');
 mountSafely(mountSignalAtlas, '#signal-atlas', { onInspectHardware: id => document.querySelector(`[data-hardware="${id}"]`)?.click() });
 mountSafely(mountOperatorExplorer, '#operator-explorer');
 mountSafely(mountBuildMap, '#build-map', { onSelectTopic: index => codeExplorer?.select(index) });
@@ -117,22 +117,44 @@ const extraIndex = [
   ['overview', 'Signal explorer · key press · USB MIDI · encoder · preset · SRAM · flash · DMA · display', atlasScenarios.map(scenario => `${scenario.name} ${scenario.intro}`).join(' ')],
   ['hardware', 'DMA · ADC · SPI · AC791N · flash · screen · SRAM · battery · UC25HQ80', 'Inspect the functional map and select a component to read its code and evidence.'],
   ['code', 'Boot · startup · MIDI · interrupt · engine · build · DX7 · operator · sequencer · envelope · screen.c', 'Six source-reading routes explain board startup, messages, the audio deadline, state, build boundaries and FM DSP.'],
-  ['firmware', 'Stock V16 · FM1 Open V14 · Felucca · SLOOP · Clipper · Melodee · Dinghy · firmware · GPL · MIT', 'Compare seven starting points, or open the full 68-project atlas with recent releases and tools.'],
+  ['firmware', 'Stock V16 · FM1 Open V14 · Felucca · SLOOP · Clipper · Melodee · Dinghy · firmware · GPL · MIT', 'Compare seven starting points, or open the full firmware atlas with recent releases and tools.'],
 ];
 const searchIndex = chapters.map(section => ({ id: section.id, title: section.querySelector('h1,h2')?.innerText.replace(/\s+/g, ' ') || section.id, text: section.textContent.replace(/\s+/g, ' ') }));
 extraIndex.forEach(([id, keywords, text]) => { const item = searchIndex.find(row => row.id === id); item.text += ` ${keywords} ${text}`; });
-for (const [id, rows] of [['hardware', hardwareNodes], ['code', codeTopics], ['firmware', firmwareCatalog]]) {
+for (const [id, rows] of [['hardware', hardwareNodes], ['code', codeTopics]]) {
   searchIndex.find(item => item.id === id).text += ' ' + rows.map(row => Object.values(row).flat(3).join(' ')).join(' ');
 }
+searchIndex.unshift({
+  href: './session.html', title: 'Play your first loop',
+  text: 'First session · 30 minutes · keyboard practice, riffs, presets, attack, release, arpeggiator and a first recording. Play along with the metronome.'
+});
+let projectIndex = [];
+loadDirectory().then(data => {
+  mountSafely(mountFirmwares, '#firmware-explorer', data);
+  projectIndex = data.projects.map(p => ({
+    href: './firmware.html?firmware=' + encodeURIComponent(p.id),
+    title: p.name + ' · ' + p.version,
+    text: [p.name, p.author, p.version, p.summary, p.bestFor, ...p.features].join(' ')
+  }));
+  if (dialog.open) searchGuide();
+}).catch(error => console.warn('Firmware comparison unavailable. The guide is still usable.', error));
+
 function searchGuide() {
   const term = search.value.trim().toLowerCase();
   const matches = term ? searchIndex.filter(item => item.text.toLowerCase().includes(term)) : searchIndex;
+  if (term) {
+    const projects = projectIndex.filter(item => item.text.toLowerCase().includes(term))
+      .sort((a, b) => Number(b.title.toLowerCase().includes(term)) - Number(a.title.toLowerCase().includes(term)));
+    matches.push(...projects.slice(0, 5));
+    if (projects.length > 5) matches.push({ href: './firmware.html?q=' + encodeURIComponent(term) + '#catalog', title: 'Search the full atlas', text: 'More results for “' + term + '”' });
+  }
   results.replaceChildren();
   if (!matches.length) { const p = document.createElement('p'); p.textContent = 'No matching chapter. Try “MIDI”, “flash”, “sound” or a firmware name.'; results.append(p); }
   matches.forEach(item => {
     const a = document.createElement('a'), title = document.createElement('b'), text = document.createElement('p');
-    a.href = `#${item.id}`;
-    title.textContent = `${String(chapters.findIndex(section => section.id === item.id)).padStart(2, '0')} / ${item.title}`;
+    a.href = item.href || `#${item.id}`;
+    const label = item.id ? String(chapters.findIndex(section => section.id === item.id)).padStart(2, '0') : item.href === './session.html' ? 'PLAY' : 'ATLAS';
+    title.textContent = label + ' / ' + item.title;
     const at = term ? item.text.toLowerCase().indexOf(term) : 0;
     const start = Math.max(0, at - 45);
     text.textContent = `${start ? '…' : ''}${item.text.slice(start, start + 175).trim()}…`;
